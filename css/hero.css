@@ -1,0 +1,105 @@
+/* Cảnh mở đầu theo layout PDF, dựng nhiều lớp: trời - chữ - dù - thanh đặt lịch.
+   --p: đã cuộn bao nhiêu phần cảnh (0..1); --mx, --my: vị trí chuột (-1..1). */
+.sky{--h:max(100svh,620px);--p:0;--mx:0;--my:0;position:relative;height:var(--h);overflow:hidden;background:#0E3A63;color:#fff;isolation:isolate}
+.sky-layer{position:absolute;inset:0;pointer-events:none}
+.sky .frame{position:absolute;left:50%;top:50%;width:max(100vw,calc(var(--h) * 16 / 9));aspect-ratio:16/9;translate:-50% -50%}
+.sky-bg{z-index:0;transform:translate3d(calc(var(--mx) * -10px),calc(var(--p) * 22% - var(--my) * 6px),0) scale(calc(1.03 + var(--p) * .16))}
+.sky-photo{width:100%;height:100%;transform-origin:50% 86%}
+.sky-bg::after{content:'';position:absolute;inset:-4% -2%;background:linear-gradient(180deg,rgba(8,34,66,.45),rgba(8,34,66,0) 24%,rgba(8,30,58,0) 56%,rgba(10,32,60,.55) 82%,rgba(12,34,62,.85))}
+.glare{position:absolute;left:51.8%;top:48%;width:22%;height:13%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,196,.75),rgba(255,214,150,.25) 55%,transparent);mix-blend-mode:screen}
+
+.sky-title{position:absolute;z-index:1;left:0;right:0;bottom:calc(166px + env(safe-area-inset-bottom));text-align:center;text-transform:uppercase;font-size:min(10.6vw,14.2svh);line-height:.92;font-weight:700;letter-spacing:-.045em;font-optical-sizing:auto;filter:drop-shadow(0 4px 26px rgba(6,24,48,.35));transform:translate3d(calc(var(--mx) * -4px),calc(var(--p) * 30vh),0);opacity:calc(1 - var(--p) * 1.5)}
+.sky-title .ln{display:block;overflow:hidden;padding:.02em .08em .03em;margin-block:-.02em}
+.sky-title .ln>span{display:block;white-space:nowrap}
+.sky-title em{display:inline-block;font-style:normal;color:var(--orange);transform:skewX(-10deg);margin-right:.015em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.sky-rig{z-index:2}
+/* vị trí lấy từ ảnh gốc, do _src/tach-du.ps1 in ra */
+.rig{position:absolute;left:45.729%;top:27.454%;width:11.302%;transform:translate3d(calc(var(--mx) * 28px),calc(var(--p) * 46vh + var(--my) * 16px),0) scale(calc(1 + var(--p) * 1.1))}
+.rig img{width:100%;height:auto;transform-origin:50% 8%}
+
+.sky-foot{position:absolute;z-index:3;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));padding-inline:var(--pad)}
+.quick{display:grid;grid-template-columns:1.5fr 1.15fr 1fr .9fr 1.15fr;gap:clamp(10px,1.8vw,26px);align-items:end;width:min(1334px,100%);margin-inline:auto;background:#fff;color:var(--ink);padding:14px clamp(14px,3.4vw,54px) 18px}
+.quick>label,.quick>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.quick span{font-size:12.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.quick span b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.quick select,.quick input,.q-step{width:100%;min-width:0;height:46px;border:1px solid #8D96A5;border-radius:0;background-color:#fff;font-size:15px}
+.quick select,.quick input{padding:0 14px}
+.quick input{font-variant-numeric:tabular-nums}
+.quick select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%232A3444' stroke-width='1.8'%3E%3Cpath d='M8 2v12m-5-5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:15px}
+.q-hours output{display:flex;align-items:center;height:46px;padding:0 14px;background:var(--mist);font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q-step{display:flex;align-items:center;justify-content:space-between}
+.q-step button{width:42px;height:100%;font-size:21px}
+.q-step button:disabled{opacity:.3;cursor:default}
+.q-step output{font-weight:700;font-variant-numeric:tabular-nums}
+.quick .q-go>button{height:46px;background:var(--orange);color:#fff;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;text-shadow:0 1px 2px rgba(80,30,0,.35);transition:background .25s}
+.quick .q-go>button:hover{background:#DD5C17}
+.quick .bad span{color:#B3261E}
+.quick .bad input{border:2px solid #B3261E}
+
+.sky-tools{position:absolute;z-index:3;right:var(--pad);bottom:150px;display:flex;align-items:center;gap:10px}
+.sky-tools button{height:44px;border:1px solid rgba(255,255,255,.6);color:#fff;background:rgba(8,28,54,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;font-weight:600}
+.sky-tools .watch{display:flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap}
+.sky-tools .watch::before{content:'';border-block:6px solid transparent;border-left:10px solid var(--orange)}
+.sky-tools .watch:hover{background:rgba(8,28,54,.6)}
+.sky-tools .hold{position:relative;width:44px}
+.hold::before,.hold::after{content:'';position:absolute;top:14px;left:16px;width:3px;height:14px;background:#fff}
+.hold::after{left:24px}
+.hold[aria-pressed=true]::before{left:17px;width:0;height:0;background:none;border-block:7px solid transparent;border-left:12px solid #fff}
+.hold[aria-pressed=true]::after{display:none}
+
+/* ---------- chuyển động "bay lên": chỉ bắt đầu khi ảnh đã tải xong (.go) ---------- */
+.js .sky:not(.go) :is(.sky-photo,.rig,.sky-title,.quick,.sky-tools){visibility:hidden}
+.sky.go .sky-photo{animation:ascend 3.4s cubic-bezier(.16,.72,.2,1) both}
+.sky.go .rig img{animation:takeoff 3.2s .15s cubic-bezier(.2,.66,.18,1) both,sway 7.5s 3.35s ease-in-out infinite}
+.sky.go .sky-title .ln>span{animation:lift 1.3s 1.15s var(--ease) both}
+.sky.go .sky-title .ln:nth-child(2)>span{animation-delay:1.32s}
+.sky.go .quick{animation:dock 1s 1.9s var(--ease) both}
+.sky.go .sky-tools{animation:fade 1s 2.3s both}
+.sky.go .glare{animation:shimmer 5s ease-in-out infinite}
+.sky.still .rig img,.sky.still .glare{animation-play-state:paused}
+
+@keyframes ascend{from{transform:scale(1.55);filter:brightness(.55) saturate(.8)}to{transform:none;filter:none}}
+@keyframes takeoff{
+  from{transform:translate(-55%,230%) rotate(-11deg) scale(3)}
+  55%{transform:translate(9%,32%) rotate(5deg) scale(1.55)}
+  to{transform:none}}
+@keyframes sway{0%,100%{transform:none}30%{transform:translate(2%,-4%) rotate(1.6deg)}65%{transform:translate(-2.4%,1.5%) rotate(-1.4deg)}}
+@keyframes lift{from{transform:translateY(108%)}}
+@keyframes dock{from{transform:translateY(160%);opacity:0}}
+@keyframes shimmer{0%,100%{opacity:.45;scale:1}50%{opacity:1;scale:1.12}}
+
+@media (min-width:761px) and (max-width:1020px){
+  .quick{grid-template-columns:1fr 1fr 1fr}
+  .quick .q-go{grid-column:span 2}
+  .sky-title{bottom:262px}
+  .sky-tools{bottom:auto;top:104px}
+}
+@media (max-width:760px){
+  .sky-title{font-size:min(17.4vw,12svh);bottom:calc(266px + env(safe-area-inset-bottom))}
+  .sky-foot{bottom:calc(18px + env(safe-area-inset-bottom))}
+  .quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 12px 12px}
+  .quick>label,.quick>div{gap:3px}
+  .q-pack{grid-column:1/-1}
+  .quick select,.quick input,.q-step,.q-hours output,.quick .q-go>button{height:44px}
+  .quick select,.quick input{font-size:16px;padding-left:10px}
+  .quick .q-go>button{font-size:15px}
+  .sky-tools{bottom:auto;top:84px;left:var(--pad);justify-content:flex-end;flex-wrap:wrap;gap:8px}
+  .sky-tools .watch{font-size:13px;padding:0 14px}
+}
+@media (max-height:560px) and (min-width:1021px){.sky-title{font-size:12svh;bottom:140px}.sky-tools{display:none}}
+/* điện thoại màn thấp: nhấc dù lên, chữ nhỏ lại để không đè nhau */
+@media (max-width:760px) and (max-height:700px){
+  .rig{top:19%}
+  .sky-title{font-size:min(15vw,9.4svh);bottom:calc(262px + env(safe-area-inset-bottom))}
+}
+
+/* lớp phủ toàn màn hình chứa phần chữ chuyển động */
+dialog.exp{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--navy)}
+dialog.exp iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:380px){
+  .sky-tools{gap:6px}
+  .sky-tools .watch{padding:0 11px;font-size:12px;gap:0}
+  .sky-tools .watch::before{display:none}
+}

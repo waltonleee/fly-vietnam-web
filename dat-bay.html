@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đặt bay và thanh toán · Fly Vietnam</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/checkout.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main" class="wrap co">
+
+<div id="booking">
+  <h1>Đặt bay <em id="h1Pack"></em></h1>
+  <p class="recent" id="recent" hidden></p>
+  <ol class="progress" id="progress">
+    <li><button type="button" data-go="1">1. Chuyến bay</button></li>
+    <li><button type="button" data-go="2">2. Thông tin và thanh toán</button></li>
+  </ol>
+
+  <form id="form" class="panel" novalidate>
+    <section class="step" data-step="1">
+      <div class="co-grid">
+        <div>
+        <fieldset>
+          <legend>Chọn gói bay</legend>
+          <div class="choices" id="packages"></div>
+        </fieldset>
+        <div class="fields">
+          <label class="field">Ngày bay<input type="date" name="date" required><span class="err" data-err="date"></span><small>Giờ bay được báo sau, tuỳ thời tiết và gió trong ngày.</small></label>
+          <div class="field">Số khách
+            <div class="stepper"><button type="button" data-qty="guests" data-d="-1" aria-label="Bớt một khách">−</button><output id="guests" aria-live="polite">1</output><button type="button" data-qty="guests" data-d="1" aria-label="Thêm một khách">+</button></div>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Quay flycam <small>(không bắt buộc, tính theo lượt bay)</small></legend>
+          <div id="addons"></div>
+        </fieldset>
+          <div class="actions"><button type="submit" class="btn" id="next">Tiếp tục</button></div>
+        </div>
+
+        <aside class="summary" aria-label="Tóm tắt đơn">
+          <img id="sumPhoto" src="media/thumb/hon-en-ba-canh.jpg" alt="">
+          <h2 id="sumName"></h2>
+          <p id="sumWhen"></p>
+          <ul id="sumLines"></ul>
+          <div class="total"><span>Tổng cộng</span><b id="sumTotal" aria-live="polite"></b></div>
+          <p class="hint">Đã gồm xe đón trả, GoPro và bảo hiểm.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <div class="part">
+        <div class="chosen">
+          <div><p><b id="heldName"></b> <span id="heldWhen"></span></p><small>Giờ bay được báo sau, tuỳ thời tiết và gió trong ngày.</small></div>
+          <button type="button" data-go="1">Đổi chuyến bay</button>
+        </div>
+        <div class="who">
+          <div>
+            <label class="field">Họ và tên *<input name="name" autocomplete="name" required><span class="err" data-err="name"></span></label>
+            <div class="field">Số điện thoại *
+              <div class="phone">
+                <select name="dial" aria-label="Mã quốc gia"><option value="+84">+84 VN</option><option value="+82">+82 KR</option><option value="+86">+86 CN</option><option value="+7">+7 RU</option><option value="+1">+1 US</option><option value="+61">+61 AU</option><option value="+44">+44 GB</option><option value="+33">+33 FR</option><option value="+49">+49 DE</option><option value="+81">+81 JP</option><option value="+886">+886 TW</option><option value="+66">+66 TH</option><option value="+65">+65 SG</option><option value="+60">+60 MY</option><option value="+91">+91 IN</option></select>
+                <input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="912 345 678" aria-label="Số điện thoại" required>
+              </div>
+              <span class="err" data-err="phone"></span>
+            </div>
+            <fieldset>
+              <legend>Nhắn cho tôi qua</legend>
+              <div class="seg four"><label><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label><label><input type="radio" name="channel" value="Zalo"><span>Zalo</span></label><label><input type="radio" name="channel" value="Telegram"><span>Telegram</span></label><label><input type="radio" name="channel" value="WeChat"><span>WeChat</span></label></div>
+            </fieldset>
+          </div>
+          <div>
+            <fieldset>
+              <legend>Đón khách</legend>
+              <div class="seg two">
+                <label><input type="radio" name="transport" value="self"><span><b>Tự đến điểm bay</b><small>Đắc Lộc, Nha Trang</small></span></label>
+                <label><input type="radio" name="transport" value="hotel"><span><b>Đón tại khách sạn</b><small>Xe Fly Vietnam, khứ hồi</small></span></label>
+              </div>
+            </fieldset>
+            <label class="field" id="pickupField">Khách sạn hoặc địa chỉ đón<input name="pickup" autocomplete="street-address" placeholder="Có thể báo sau"></label>
+            <label class="field">Ghi chú<textarea name="note" placeholder="Sinh nhật, sợ độ cao, yêu cầu thêm..."></textarea></label>
+          </div>
+        </div>
+        <fieldset>
+          <legend>Cân nặng từng khách *</legend>
+          <p class="hint" id="weightHint"></p>
+          <div class="weights" id="weights"></div>
+        </fieldset>
+        <label class="agree"><input type="checkbox" name="agree"><span>Tôi đã đọc <a href="an-toan.html" target="_blank">điều kiện an toàn</a>. Không khách nào mắc bệnh tim mạch hoặc huyết áp, trẻ em đi cùng được người lớn đồng ý.</span></label>
+        <span class="err" data-err="agree"></span>
+      </div>
+
+      <div class="part checkout">
+        <div class="bill">
+          <ul id="billLines"></ul>
+          <div class="total"><span>Tổng</span><b id="billTotal" aria-live="polite"></b></div>
+          <p>Đã gồm xe đón trả, GoPro và bảo hiểm.</p>
+        </div>
+        <div>
+          <fieldset>
+            <legend>Phương thức thanh toán</legend>
+            <div class="choices one" id="methods"></div>
+            <span class="err" data-err="method"></span>
+          </fieldset>
+          <button type="submit" class="btn wide" id="pay">Đặt bay</button>
+          <p class="fine" id="payHint"></p>
+        </div>
+      </div>
+    </section>
+  </form>
+  <p class="under">Giá đã gồm xe đón trả, GoPro và bảo hiểm · Giờ bay được báo sau · Nhân viên xác nhận qua kênh nhắn bạn chọn</p>
+</div>
+
+<section id="done" hidden aria-live="polite"></section>
+
+</main>
+<div class="toast" role="status" id="toast"></div>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

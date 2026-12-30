@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liên hệ · Fly Vietnam</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+<section class="page-top">
+  <div class="wrap">
+    <h1><span class="ln"><span>Hỏi trước,</span></span><span class="ln"><span>bay sau</span></span></h1>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+  <div class="contact">
+    <dl id="info" data-reveal></dl>
+    <form id="ask" data-reveal novalidate>
+      <h2 style="font-size:28px;margin-bottom:18px">Gửi câu hỏi</h2>
+      <div class="fields">
+        <label class="field full">Họ tên<input name="name" autocomplete="name" required></label>
+        <label class="field full">Nội dung<textarea name="msg" required placeholder="Ví dụ: Ngày 12/8 còn chỗ bay hoàng hôn cho 2 người không?"></textarea></label>
+      </div>
+      <p class="err" id="err" role="alert" style="margin-top:10px"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+        <button class="btn" type="submit" value="zalo">Gửi qua Zalo</button>
+        <button class="btn line" type="submit" value="mail">Gửi qua email</button>
+      </div>
+      <p class="lead" id="note" style="font-size:13px;margin-top:12px" role="status">Web này chưa có máy chủ nhận tin. Nội dung được mở sẵn trong Zalo hoặc ứng dụng email của bạn để bạn gửi.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+const c = FVN.company;
+$('#info').innerHTML = [
+  ['Công ty', c.legal],
+  ['Địa chỉ', `${c.address}<br><a class="more" href="${c.map}" target="_blank" rel="noopener">Mở bản đồ ${arrow}</a>`],
+  ['Hotline', `<a href="tel:${c.phoneRaw}">${c.phone}</a>`],
+  ['Email', `<a href="mailto:${c.email}">${c.email}</a>`],
+  ['Nhắn tin', `<a href="https://zalo.me/${c.phoneRaw}" target="_blank" rel="noopener">Zalo ${arrow}</a> &nbsp; <a href="https://wa.me/84${c.phoneRaw.slice(1)}" target="_blank" rel="noopener">WhatsApp ${arrow}</a>`],
+  ['Mạng xã hội', 'Fanpage: ' + c.fanpage]
+].map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
+
+$('#ask').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, name = f.elements.name.value.trim(), msg = f.elements.msg.value.trim();
+  $('#err').textContent = !name ? 'Bạn cho chúng tôi biết tên nhé.' : !msg ? 'Bạn chưa viết nội dung.' : '';
+  if (!name) return f.elements.name.focus();
+  if (!msg) return f.elements.msg.focus();
+  const text = `Chào Fly Vietnam, tôi là ${name}.\n${msg}`;
+  if (e.submitter?.value === 'mail') {
+    location.href = `mailto:${c.email}?subject=${encodeURIComponent('Hỏi lịch bay - ' + name)}&body=${encodeURIComponent(text)}`;
+    return;
+  }
+  window.open(`https://zalo.me/${c.phoneRaw}`, '_blank', 'noopener');
+  try { await navigator.clipboard.writeText(text); $('#note').textContent = 'Đã sao chép nội dung. Dán vào khung chat Zalo rồi gửi.'; }
+  catch { $('#note').textContent = 'Zalo đã mở. Trình duyệt không cho sao chép tự động, bạn chép nội dung ở trên nhé.'; }
+});
+reveal();
+</script>
+</body>
+</html>

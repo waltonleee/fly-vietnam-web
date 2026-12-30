@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bộ nhận diện thương hiệu · Fly Vietnam</title>
+<meta name="theme-color" content="#2A3444">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+<section class="page-top">
+  <div class="wrap">
+    <h1><span class="ln"><span>Một cánh dù,</span></span><span class="ln"><span>bay khắp Việt Nam</span></span></h1>
+    <p class="lead">Cánh dù trong logo là sản phẩm chủ lực của công ty. "Fly" là tên thương hiệu, "Vietnam" là nơi chúng tôi muốn bay tới.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Logo</h2></div>
+    <div class="logos" id="logos"></div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div><h2>Màu sắc</h2><p class="lead">Bấm vào ô màu để sao chép mã.</p></div></div>
+    <div class="swatches" id="swatches"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap type">
+    <div class="aa" data-reveal aria-hidden="true">Aa</div>
+    <div data-reveal>
+      <h2>Phông chữ Inter</h2>
+      <p class="lead">Rõ ở cỡ nhỏ, có đủ dấu tiếng Việt. Đây là phông chọn cho web, bộ logo không quy định phông.</p>
+      <p style="font-size:28px;font-weight:650">Bay trên Nha Trang</p>
+      <p style="font-size:17px">AĂÂBCDĐEÊ aăâbcdđeê ôơư 0123456789</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div><h2>Quay flycam và dựng phim</h2></div></div>
+    <ul class="angles" data-reveal>
+      <li><b>Toàn cảnh</b><span>Phong cảnh cùng cánh dù trong một khung.</span></li>
+      <li><b>Từ trên xuống</b><span>Khi dù bay qua biển, núi, đồng bằng.</span></li>
+      <li><b>Xoay quanh</b><span>Quay quanh phi công và khách ở khoảng cách an toàn.</span></li>
+      <li><b>Đi theo</b><span>Bay song song hoặc tiến, lùi theo hướng dù.</span></li>
+      <li><b>Mở cảnh</b><span>Từ cảnh rộng tiến dần vào cánh dù, hoặc ngược lại.</span></li>
+      <li><b>Bám sát</b><span>Đuổi theo cánh dù ở cự ly gần khi điều kiện cho phép.</span></li>
+    </ul>
+    <div class="split" style="margin-top:40px">
+      <div class="box" data-reveal><b>15%</b><h3>Mở đầu</h3><p>Hồi hộp, chuẩn bị, cất cánh.</p></div>
+      <div class="box" data-reveal><b>70%</b><h3>Cao trào</h3><p>Tự do trên không, biểu cảm phấn khích.</p></div>
+      <div class="box" data-reveal><b>15%</b><h3>Kết</h3><p>Hạ cánh an toàn, nụ cười, cảm xúc đọng lại.</p></div>
+    </div>
+    <p class="lead" style="margin-top:28px" data-reveal>Màu trong trẻo, tươi sáng, tôn xanh trời biển và xanh núi rừng, không làm mất màu tự nhiên của cánh dù. Quay 4K, 60 khung hình mỗi giây.</p>
+  </div>
+</section>
+</main>
+<div class="toast" role="status" id="toast"></div>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+const logos = [
+  ['Trên nền trắng', '#FFFFFF', 'flyvietnam-mau'],
+  ['Trên nền navy', '#2A3444', 'flyvietnam-trang-cam'],
+  ['Trên nền đen than', '#282828', 'flyvietnam-trang'],
+  ['Trên nền cam', '#F46E2A', 'flyvietnam-trang']
+];
+$('#logos').innerHTML = logos.map(([t, bg, f]) => `<figure data-reveal>
+  <div class="stage" style="background:${bg}"><img src="media/brand/${f}.png" alt="Logo Fly Vietnam ${t.toLowerCase()}" loading="lazy"></div>
+  <figcaption><span>${t}</span><a href="media/brand/${f}.png" download>Tải PNG</a></figcaption></figure>`).join('');
+
+const colors = [['Cam', '#F46E2A', 'RGB 244 110 42', '#231204'], ['Navy', '#2A3444', 'RGB 42 52 68', '#fff'], ['Đen than', '#282828', 'RGB 40 40 40', '#fff'], ['Trắng', '#FFFFFF', 'RGB 255 255 255', '#2A3444']];
+$('#swatches').innerHTML = colors.map(([n, hex, rgb, ink]) => `<button class="swatch" type="button" data-hex="${hex}" style="background:${hex};color:${ink}" data-reveal aria-label="Sao chép mã màu ${n} ${hex}"><b>${n}</b><span>${hex}</span><span>${rgb}</span></button>`).join('');
+let timer;
+$('#swatches').addEventListener('click', async e => {
+  const b = e.target.closest('[data-hex]'); if (!b) return;
+  let msg = 'Đã sao chép ' + b.dataset.hex;
+  try { await navigator.clipboard.writeText(b.dataset.hex); } catch { msg = 'Mã màu: ' + b.dataset.hex; }
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(timer); timer = setTimeout(() => t.classList.remove('show'), 2000);
+});
+reveal();
+</script>
+</body>
+</html>

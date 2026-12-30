@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gói bay và giá · Fly Vietnam</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+<section class="page-top">
+  <div class="wrap">
+    <h1><span class="ln"><span>Bốn cách ngắm</span></span><span class="ln"><span>Nha Trang từ trên cao</span></span></h1>
+    <p class="lead">Giá tính cho một khách, đã gồm xe đón trả, GoPro và bảo hiểm. Giờ bay thay đổi theo thời tiết và mùa gió.</p>
+  </div>
+</section>
+
+<section class="wrap" id="details"></section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div><h2>Quay flycam</h2></div></div>
+    <div class="addons" id="addons"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" data-reveal>
+    <h2>Chưa biết chọn gói nào?</h2>
+    <a class="btn navy" href="lien-he.html">Hỏi chúng tôi</a>
+  </div>
+</section>
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+$('#details').innerHTML = FVN.packages.map(p => `<article class="detail" id="${p.id}">
+  <div class="shot" data-reveal="clip"><img src="media/photo/${p.photo}.jpg" alt="Ảnh gói ${p.name}" loading="lazy"></div>
+  <div data-reveal>
+    <h2>${p.name}</h2>
+    <p class="type">${p.sub}</p>
+    <p class="lead">${p.lead}</p>
+    <p class="price">${money(p.price)}<small>/khách</small></p>
+    <dl>
+      <div><dt>Thời gian bay</dt><dd>${p.duration}</dd></div>
+      <div><dt>Giờ hoạt động</dt><dd>${p.hours}</dd></div>
+      <div><dt>Cân nặng</dt><dd>20–${p.maxKg} kg</dd></div>
+    </dl>
+    <ul class="route" aria-label="Cung đường bay">${p.route.map(r => `<li>${r}</li>`).join('')}</ul>
+    <details><summary>Giá đã gồm những gì</summary><ul class="ticks">${[...p.extra, ...FVN.includes].map(x => `<li>${x}</li>`).join('')}</ul></details>
+    <a class="btn" href="dat-bay.html?goi=${p.id}">Đặt gói này</a>
+  </div>
+</article>`).join('');
+$('#addons').innerHTML = FVN.addons.map(a => `<div class="box" data-reveal><h3>${a.name}</h3><p>${a.desc}</p><p class="price">${money(a.price)}</p></div>`).join('');
+reveal();
+/* nội dung dựng bằng JS nên nhảy tới đúng gói sau khi dựng xong */
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+</script>
+</body>
+</html>

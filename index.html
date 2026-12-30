@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fly Vietnam · Dù lượn và paramotor tại Nha Trang</title>
+<meta name="description" content="Bay đôi dù lượn và paramotor tại Nha Trang cùng phi công Fly Vietnam. Đỉnh Hòn Én, vịnh Nha Trang, đặt lịch trực tuyến.">
+<meta name="theme-color" content="#2A3444">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="preload" as="image" href="media/hero/du.png">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+
+<section class="sky">
+  <div class="sky-layer sky-bg">
+    <div class="frame">
+      <img class="sky-photo" src="media/hero/nen.jpg" alt="Nha Trang nhìn từ trên cao: thành phố, núi, sông và nắng trải trên vịnh" width="2560" height="1440" fetchpriority="high">
+      <i class="glare" aria-hidden="true"></i>
+    </div>
+  </div>
+  <h1 class="sky-title" aria-label="Everyone can fly. Dù lượn và paramotor tại Nha Trang"><span class="ln"><span lang="en"><em>E</em>veryone</span></span><span class="ln"><span lang="en">can <em>F</em>ly</span></span><span class="sr">. Dù lượn và paramotor tại Nha Trang</span></h1>
+  <div class="sky-layer sky-rig" aria-hidden="true">
+    <div class="frame"><div class="rig"><img src="media/hero/du.png" alt="" width="434" height="528"></div></div>
+  </div>
+  <div class="sky-tools">
+    <button class="watch" type="button" data-exp>Trải nghiệm</button>
+    <button class="watch" type="button" data-film="paramotor-nha-trang">Xem phim 1:33</button>
+    <button class="hold" type="button" aria-pressed="false" aria-label="Dừng chuyển động"></button>
+  </div>
+  <div class="sky-foot">
+    <form class="quick" action="dat-bay.html" aria-label="Đặt lịch bay" novalidate>
+      <label class="q-pack"><span data-label="goi">Gói bay</span><select name="goi"></select></label>
+      <label class="q-date"><span data-label="date">Ngày bay</span><input name="date" type="date"></label>
+      <div class="q-hours"><span>Giờ hoạt động</span><output name="hours"></output></div>
+      <div class="q-guests"><span id="qGuests">Số khách</span>
+        <div class="q-step" role="group" aria-labelledby="qGuests">
+          <button type="button" data-d="-1" aria-label="Bớt một khách">−</button><output name="guests" aria-live="polite">1</output><button type="button" data-d="1" aria-label="Thêm một khách">+</button>
+        </div>
+      </div>
+      <div class="q-go"><span>Tạm tính <b class="q-total" aria-live="polite"></b></span><button type="submit">Đặt lịch</button></div>
+      <p class="sr" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<dialog class="exp" id="exp" aria-label="Trải nghiệm cất cánh"></dialog>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="statement" data-reveal>Chúng tôi đưa du khách lên bầu trời Nha Trang, từ <em>đỉnh núi Hòn Én</em> đến <em>bờ biển Trần Phú</em>, với quy trình kiểm tra an toàn trước mỗi chuyến.</p>
+    <div class="stats" data-reveal>
+      <div><p><b data-count="2">2</b> <i>loại hình</i></p><small>Dù lượn và paramotor</small></div>
+      <div><p><b data-count="4">4</b> <i>gói bay</i></p><small>Từ sáng sớm đến tối</small></div>
+      <div><p><b data-count="11">11</b> <i>bước</i></p><small>Quy trình an toàn paramotor</small></div>
+      <div><p><b data-count="20">20</b> <i>kg</i></p><small>Cân nặng tối thiểu để trẻ em được bay</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec navy">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><h2>Chọn cách cất cánh</h2></div>
+      <a class="more" href="goi-bay.html">So sánh chi tiết <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+    </div>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><h2>Từ lúc đón đến khi hạ cánh</h2></div>
+    </div>
+    <div class="journey">
+      <div class="stage" id="stage" aria-hidden="true"></div>
+      <ol id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap sec-head" data-reveal>
+    <div><h2>Ảnh chụp từ các chuyến bay</h2></div>
+    <a class="more" href="thu-vien.html">Mở thư viện <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
+  </div>
+  <div class="marquee" id="marquee"></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><h2>Xem trước khi bay</h2></div>
+    </div>
+    <button class="film-wide" type="button" data-film="mot-ngay-bay" data-reveal="clip">
+      <video id="reel" src="media/video/mo-dau.mp4" poster="media/thumb/mo-dau.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <span class="sr">Phát phim Một ngày bay cùng Fly Vietnam, dài 3 phút 9 giây</span>
+      <span class="play" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap addons">
+    <a class="box" href="an-toan.html" data-reveal>
+      <h3>Quy trình và điều kiện bay</h3>
+      <p>Ai bay được, nên mặc gì, phi công kiểm tra những gì trước khi cất cánh.</p>
+    </a>
+    <a class="box" href="thuong-hieu.html" data-reveal>
+      <h3>Bộ nhận diện Fly Vietnam 2026</h3>
+      <p>Logo, màu sắc và quy chuẩn hình ảnh dành cho đối tác và truyền thông.</p>
+    </a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" data-reveal>
+    <h2>Chọn ngày, chúng tôi lo phần còn lại.</h2>
+    <a class="btn navy" href="dat-bay.html">Đặt bay</a>
+  </div>
+</section>
+
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+<script>
+if (!calm.matches) new IntersectionObserver(([e]) => e.isIntersecting ? $('#reel').play().catch(() => {}) : $('#reel').pause()).observe($('#reel'));
+$('#packs').innerHTML = FVN.packages.map(packCard).join('');
+
+/* một chuyến bay: ảnh bên trái đổi theo bước đang đọc */
+$('#stage').innerHTML = FVN.journey.map(([, , f]) => `<img src="media/photo/${f}.jpg" alt="" loading="lazy">`).join('');
+$('#steps').innerHTML = FVN.journey.map(([t, d, f], i) =>
+  `<li><img src="media/thumb/${f}.jpg" alt="" loading="lazy"><h3>${i + 1}. ${t}</h3><p>${d}</p></li>`).join('');
+const steps = $$('#steps li'), shots = $$('#stage img');
+const pick = i => { steps.forEach((s, k) => s.classList.toggle('on', k === i)); shots.forEach((s, k) => s.classList.toggle('on', k === i)); };
+pick(0);
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pick(steps.indexOf(e.target)); }), {rootMargin: '-48% 0px -48% 0px'});
+steps.forEach(s => spy.observe(s));
+
+/* dải ảnh chạy: hai hàng ngược chiều, lặp đôi để nối vòng */
+const half = Math.ceil(16 / 2);
+const row = (items, offset, back) => `<div class="row${back ? ' back' : ''}">${[0, 1].map(copy => items.map(([f, , alt], i) =>
+  `<button type="button" data-shot="${offset + i}" ${copy ? 'aria-hidden="true" tabindex="-1"' : `aria-label="Phóng to: ${alt}"`}><img src="media/thumb/${f}.jpg" alt="" loading="lazy"></button>`).join('')).join('')}</div>`;
+const shown = FVN.photos.slice(0, 16);
+$('#marquee').innerHTML = row(shown.slice(0, half), 0, false) + row(shown.slice(half), half, true);
+$('#marquee').addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (b) viewer.photos(shown, +b.dataset.shot); });
+
+reveal(); counters();
+
+/* phần chữ chuyển động mở đè lên trang chủ; đóng lại thì khách vẫn ở chỗ cũ */
+const exp = $('#exp');
+$('[data-exp]').addEventListener('click', () => {
+  exp.innerHTML = '<iframe src="option-chu.html?xem" title="Trải nghiệm cất cánh" allow="autoplay"></iframe>';
+  document.documentElement.style.overflow = 'hidden';
+  exp.showModal();
+  history.pushState({exp: true}, '');              // nút Back của điện thoại chỉ đóng phần này
+});
+exp.addEventListener('close', () => {
+  exp.innerHTML = '';
+  document.documentElement.style.overflow = '';
+  if (history.state?.exp) history.back();
+});
+addEventListener('popstate', () => exp.close());
+</script>
+</body>
+</html>

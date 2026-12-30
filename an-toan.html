@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An toàn và điều kiện bay · Fly Vietnam</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="media/brand/flyvietnam-mau.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+<section class="page-top">
+  <div class="wrap">
+    <h1><span class="ln"><span>Kiểm tra xong</span></span><span class="ln"><span>mới cất cánh</span></span></h1>
+    <p class="lead">Điều kiện tham gia, quy trình của phi công và những câu khách hay hỏi.</p>
+  </div>
+</section>
+
+<section class="sec mist" id="dieu-kien">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Ai bay được</h2></div>
+    <div class="rules">
+      <div class="box" data-reveal><b>Từ 20 kg</b><p>Trẻ em được bay khi có sự đồng ý và giám sát của người lớn.</p></div>
+      <div class="box" data-reveal><b>80 / 120 kg</b><p>Tối đa 80 kg với paramotor, 120 kg với dù lượn không động cơ.</p></div>
+      <div class="box" data-reveal><b>Giày thể thao</b><p>Bắt buộc. Không đi dép, không nên mặc quần short.</p></div>
+      <div class="box" data-reveal><b>Sức khoẻ</b><p>Người có bệnh tim mạch hoặc huyết áp không được tham gia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div><h2>Quy trình an toàn paramotor 11 bước</h2></div></div>
+    <div id="procedure"></div>
+    <p class="proc-end">Fly Vietnam Paragliding: an toàn của hành khách là yếu tố tiên quyết trong mỗi hành trình.</p>
+  </div>
+</section>
+
+<section class="sec mist" id="danh-muc">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div><h2>Danh mục phi công kiểm tra</h2></div>
+    </div>
+    <div class="chips" id="tabs" role="group" aria-label="Loại hình"></div>
+    <p class="lead" id="progress" style="margin-bottom:12px" aria-live="polite"></p>
+    <ul class="checks" id="checks"></ul>
+  </div>
+</section>
+
+<section class="sec" id="hoi-dap">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" data-reveal>
+    <h2>Còn điều gì băn khoăn?</h2>
+    <a class="btn navy" href="lien-he.html">Liên hệ</a>
+  </div>
+</section>
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+let n = 0;
+const logo = '<li class="mark" aria-hidden="true"><img src="media/brand/flyvietnam-mau.png" alt=""></li>';
+$('#procedure').innerHTML = FVN.safety.map(([group, steps], g) => `<div class="proc-group" data-reveal>
+  <h3 class="proc-tab">${group}</h3>
+  <ol class="proc" start="${n + 1}">${steps.map(([title, items]) => {
+    const no = String(++n).padStart(2, '0');
+    return `<li><b aria-hidden="true">${+no}</b><img src="media/safety/buoc-${no}.png" alt="" width="260" height="212" loading="lazy">
+      <div><h4>${title}</h4><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div></li>`;
+  }).join('')}${g ? '' : logo}</ol></div>`).join('');
+
+function list(kind) {
+  $$('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.textContent === kind));
+  $('#checks').innerHTML = FVN.checklist[kind].map(x => `<li><label><input type="checkbox">${x}</label></li>`).join('');
+  count();
+}
+function count() {
+  const all = $$('#checks input'), done = all.filter(i => i.checked).length;
+  $('#progress').textContent = `Bấm thử để theo dõi: ${done}/${all.length} mục đã kiểm tra.`;
+}
+$('#tabs').innerHTML = Object.keys(FVN.checklist).map(k => `<button type="button">${k}</button>`).join('');
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) list(b.textContent); });
+$('#checks').addEventListener('change', count);
+list('Paramotor');
+
+$('#faq').innerHTML = FVN.faq.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('');
+reveal();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+</script>
+</body>
+</html>
