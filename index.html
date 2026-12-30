@@ -152,6 +152,66 @@ const shown = FVN.photos.slice(0, 16);
 $('#marquee').innerHTML = row(shown.slice(0, half), 0, false) + row(shown.slice(half), half, true);
 $('#marquee').addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (b) viewer.photos(shown, +b.dataset.shot); });
 
+/* nhấn giữ rồi kéo thì ảnh chạy theo; thả ra trôi thêm theo đà rồi tự chạy tiếp */
+(function (box) {
+  const rows = $$('.row', box);
+  let press = null, dragged = false, raf = 0;
+  /* dời cả hai hàng dx pixel theo con trỏ mà vẫn giữ vòng nối đuôi */
+  const move = dx => {
+    if (calm.matches) return void (box.scrollLeft -= dx);
+    rows.forEach(row => {
+      const anim = row.getAnimations()[0];
+      if (!anim) return;
+      const loop = anim.effect.getComputedTiming().duration, width = row.offsetWidth / 2 + 7;
+      const way = row.classList.contains('back') ? -1 : 1;       // hàng dưới chạy ngược chiều
+      const t = anim.currentTime - way * dx / width * loop;
+      anim.currentTime = ((t % loop) + loop) % loop + loop;
+    });
+  };
+  const glide = speed => {
+    let last = performance.now();
+    const step = now => {
+      const dt = Math.min(48, now - last); last = now;
+      move(speed * dt);
+      speed *= Math.pow(.995, dt);
+      if (Math.abs(speed) > .02) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+
+  box.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(raf);
+    dragged = false;
+    /* người tắt hiệu ứng dùng cảm ứng đã cuộn ngang được sẵn */
+    if (e.button || (calm.matches && e.pointerType === 'touch')) return;
+    press = {id: e.pointerId, from: e.clientX, x: e.clientX, at: e.timeStamp, speed: 0};
+  });
+  addEventListener('pointermove', e => {
+    if (!press || e.pointerId !== press.id) return;
+    if (!dragged) {
+      if (Math.abs(e.clientX - press.from) < 6) return;          // nhích nhẹ vẫn tính là bấm mở ảnh
+      dragged = true;
+      box.classList.add('drag');
+      box.setPointerCapture(e.pointerId);
+    }
+    const dx = e.clientX - press.x;
+    press.speed = press.speed * .4 + dx / Math.max(8, e.timeStamp - press.at) * .6;
+    press.x = e.clientX; press.at = e.timeStamp;
+    move(dx);
+  });
+  const release = e => {
+    if (!press || e.pointerId !== press.id) return;
+    box.classList.remove('drag');
+    if (dragged && !calm.matches && e.type === 'pointerup' && e.timeStamp - press.at < 90) glide(Math.max(-3, Math.min(3, press.speed)));
+    press = null;
+  };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  box.addEventListener('dragstart', e => e.preventDefault());
+  /* vừa kéo xong thì không mở ảnh */
+  box.addEventListener('click', e => { if (dragged) { e.stopImmediatePropagation(); e.preventDefault(); dragged = false; } }, true);
+})($('#marquee'));
+
 reveal(); counters();
 
 /* phần chữ chuyển động mở đè lên trang chủ; đóng lại thì khách vẫn ở chỗ cũ */

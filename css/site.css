@@ -155,10 +155,13 @@ a:hover>.arr,button:hover>.arr{transform:translate(3px,-3px)}
 @media (max-width:540px){.packs{grid-template-columns:1fr}.pack .pic{aspect-ratio:4/3}}
 
 /* ---------- dải ảnh chạy ---------- */
-.marquee{overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.marquee{overflow:hidden;display:flex;flex-direction:column;gap:14px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.marquee.drag{cursor:grabbing}
+.marquee button{cursor:inherit}
 .marquee .row{display:flex;gap:14px;width:max-content;animation:slide 70s linear infinite}
 .marquee .row.back{animation-direction:reverse;animation-duration:85s}
-.marquee:hover .row,.marquee:focus-within .row{animation-play-state:paused}
+@media (hover:hover){.marquee:hover .row{animation-play-state:paused}}
+.marquee:has(:focus-visible) .row,.marquee.drag .row{animation-play-state:paused}
 .marquee button{flex:none;width:clamp(230px,28vw,420px);aspect-ratio:16/10}
 .marquee img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 @keyframes slide{to{transform:translateX(calc(-50% - 7px))}}
@@ -358,7 +361,7 @@ button:hover .play{transform:scale(1.1);background:var(--orange)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .marquee{overflow-x:auto}
+  .marquee{overflow-x:auto;touch-action:auto}
   @view-transition{navigation:none}
 }
 .detail .type{font-size:15px;font-weight:600;color:var(--soft);margin-top:6px}
