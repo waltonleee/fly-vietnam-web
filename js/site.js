@@ -7,8 +7,10 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
 
 (function chrome() {
   const page = location.pathname.split('/').pop() || 'index.html';
-  const nav = [['goi-bay.html', 'Gói bay'], ['thu-vien.html', 'Thư viện'], ['an-toan.html', 'An toàn'], ['thuong-hieu.html', 'Thương hiệu'], ['lien-he.html', 'Liên hệ']];
-  const links = nav.map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const nav = [['gioi-thieu.html', 'Giới thiệu'], ['dich-vu.html', 'Dịch vụ'], ['goi-bay.html', 'Gói bay'], ['thu-vien.html', 'Thư viện'], ['an-toan.html', 'An toàn'], ['thuong-hieu.html', 'Thương hiệu'], ['lien-he.html', 'Liên hệ']];
+  const inService = FVN.services.some(s => s.file === page);
+  const link = (h, t, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${h}"${h === page ? ' aria-current="page"' : h === 'dich-vu.html' && inService ? ' aria-current="true"' : ''}>${t}</a>`;
+  const links = nav.map(([h, t]) => link(h, t)).join('');
   const head = $('header[data-header]');
   head.className = 'site-head';
   /* đầu trang theo layout PDF: logo, chọn điểm bay, Menu, ngôn ngữ, gạch mảnh */
@@ -24,7 +26,8 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
       <a class="head-book" href="dat-bay.html">Đặt bay</a>
       <div class="drop"><button type="button" class="head-menu" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true"><i></i><i></i><i></i></span></button>
         <div class="menu" id="menu" hidden>
-          <nav aria-label="Trang">${[['index.html', 'Trang chủ'], ...nav, ['dat-bay.html', 'Đặt bay']].map(([h, t]) => `<a href="${h}"${h === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+          <nav aria-label="Trang">${[['index.html', 'Trang chủ'], ...nav, ['dat-bay.html', 'Đặt bay']].map(([h, t]) =>
+            link(h, t) + (h === 'dich-vu.html' ? FVN.services.map(s => link(s.file, s.title.join(' '), 'sub')).join('') : '')).join('')}</nav>
           <div class="menu-foot">${place}<p>Hotline <a href="tel:${c.phoneRaw}">${c.phone}</a> · <a href="https://zalo.me/${c.phoneRaw}" target="_blank" rel="noopener">Zalo ${arrow}</a></p></div>
         </div></div>
       <div class="lang"><button type="button" class="head-lang" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt">VI ${flag}</button>
@@ -65,8 +68,7 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
   });
 
   /* trong suốt khi còn nằm trên cảnh mở đầu, trắng khi đã cuộn qua */
-  const sky = $('.sky');
-  const solid = () => head.classList.toggle('solid', !sky || scrollY > sky.offsetHeight - 90);
+  const solid = () => { const sky = $('.sky, .svc-hero'); head.classList.toggle('solid', !sky || scrollY > sky.offsetHeight - 90); };
   addEventListener('scroll', solid, {passive: true}); addEventListener('resize', solid); solid();
 
   const foot = $('footer[data-footer]');
@@ -181,7 +183,7 @@ function ambient(video, button) {
   sync();
 }
 
-const packCard = p => `<a class="pack" href="goi-bay.html#${p.id}" data-reveal>
+const packCard = p => `<a class="pack" href="${p.kind === 'pg' ? 'du-luon.html' : 'paramotor.html#' + p.id}" data-reveal>
   <span class="pic"><img src="media/thumb/${p.photo}.jpg" alt="" loading="lazy"></span>
   <strong>${p.name}</strong>
   <span class="kind">${p.sub}</span>

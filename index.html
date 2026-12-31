@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="media/brand/icon-apple.png">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hero.css">
-<link rel="preload" as="image" href="media/hero/du.png">
+<link rel="preload" as="image" href="media/hero/du-luon.webp">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,13 +20,17 @@
 <section class="sky">
   <div class="sky-layer sky-bg">
     <div class="frame">
-      <img class="sky-photo" src="media/hero/nen.jpg" alt="Nha Trang nhìn từ trên cao: thành phố, núi, sông và nắng trải trên vịnh" width="2560" height="1440" fetchpriority="high">
+      <img class="sky-photo" src="media/hero/vinh.jpg" alt="Vịnh Nha Trang nhìn từ trên cao: biển, núi, thành phố và nắng trải trên mặt nước" width="2000" height="1125" fetchpriority="high">
       <i class="glare" aria-hidden="true"></i>
     </div>
   </div>
   <h1 class="sky-title" aria-label="Everyone can fly. Dù lượn và paramotor tại Nha Trang"><span class="ln"><span lang="en"><em>E</em>veryone</span></span><span class="ln"><span lang="en">can <em>F</em>ly</span></span><span class="sr">. Dù lượn và paramotor tại Nha Trang</span></h1>
   <div class="sky-layer sky-rig" aria-hidden="true">
-    <div class="frame"><div class="rig"><img src="media/hero/du.png" alt="" width="434" height="528"></div></div>
+    <!-- mỗi cánh dù một lớp: dù lượn không động cơ và ba cánh dù có động cơ -->
+    <div class="fly fly-far"><img src="media/hero/paramotor-xa.webp" alt="" width="232" height="131"></div>
+    <div class="fly fly-mid"><img src="media/hero/paramotor-giua.webp" alt="" width="244" height="212"></div>
+    <div class="fly fly-pm"><img src="media/hero/paramotor-gan.webp" alt="" width="493" height="427"></div>
+    <div class="fly fly-pg"><img src="media/hero/du-luon.webp" alt="" width="1100" height="1138"></div>
   </div>
   <div class="sky-tools">
     <button class="watch" type="button" data-exp>Trải nghiệm</button>
@@ -37,6 +41,7 @@
     <form class="quick" action="dat-bay.html" aria-label="Đặt lịch bay" novalidate>
       <label class="q-pack"><span data-label="goi">Gói bay</span><select name="goi"></select></label>
       <label class="q-date"><span data-label="date">Ngày bay</span><input name="date" type="date"></label>
+      <label class="q-session"><span>Buổi bay</span><select name="buoi"></select></label>
       <div class="q-hours"><span>Giờ hoạt động</span><output name="hours"></output></div>
       <div class="q-guests"><span id="qGuests">Số khách</span>
         <div class="q-step" role="group" aria-labelledby="qGuests">
@@ -54,6 +59,7 @@
 <section class="sec">
   <div class="wrap">
     <p class="statement" data-reveal>Chúng tôi đưa du khách lên bầu trời Nha Trang, từ <em>đỉnh núi Hòn Én</em> đến <em>bờ biển Trần Phú</em>, với quy trình kiểm tra an toàn trước mỗi chuyến.</p>
+    <a class="more about-more" href="gioi-thieu.html" data-reveal>Về Fly Vietnam <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
     <div class="stats" data-reveal>
       <div><p><b data-count="2">2</b> <i>loại hình</i></p><small>Dù lượn và paramotor</small></div>
       <div><p><b data-count="4">4</b> <i>gói bay</i></p><small>Từ sáng sớm đến tối</small></div>
@@ -70,6 +76,7 @@
       <a class="more" href="goi-bay.html">So sánh chi tiết <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
     </div>
     <div class="packs" id="packs"></div>
+    <div class="combo" id="combo"></div>
   </div>
 </section>
 
@@ -134,6 +141,8 @@
 <script>
 if (!calm.matches) new IntersectionObserver(([e]) => e.isIntersecting ? $('#reel').play().catch(() => {}) : $('#reel').pause()).observe($('#reel'));
 $('#packs').innerHTML = FVN.packages.map(packCard).join('');
+$('#combo').innerHTML = FVN.services.filter(s => !s.packs).map(s =>
+  `<a href="${s.file}" data-reveal><img src="media/thumb/${s.card}.jpg" alt="" loading="lazy"><span><strong>${s.title.join(' ')}</strong>${s.line}</span></a>`).join('');
 
 /* một chuyến bay: ảnh bên trái đổi theo bước đang đọc */
 $('#stage').innerHTML = FVN.journey.map(([, , f]) => `<img src="media/photo/${f}.jpg" alt="" loading="lazy">`).join('');

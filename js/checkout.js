@@ -12,13 +12,24 @@
   const phoneText = s => s.dial && s.dial !== '+84' ? `${s.dial} ${s.phone}` : s.phone;
   const pickupText = s => s.transport === 'self' ? 'Tự đến điểm bay' : s.pickup || (s.transport ? 'Đón tại khách sạn, báo tên khách sạn sau' : 'Báo sau');
 
-  const fresh = () => ({pack: 'paragliding', date: '', guests: 1, addons: {}, name: '', dial: '+84', phone: '', channel: 'Zalo', transport: 'hotel', pickup: '', note: '', weights: [], agree: false, method: 'bank'});
+  const fresh = () => ({pack: 'paragliding', date: '', session: 'Sáng', guests: 1, addons: {}, name: '', dial: '+84', phone: '', channel: 'Zalo', transport: 'hotel', pickup: '', note: '', weights: [], agree: false, method: 'bank'});
   const state = Object.assign(fresh(), store.get('fvn-draft', sessionStorage) || {});
   const wanted = new URLSearchParams(location.search).get('goi');
   if (FVN.packages.some(p => p.id === wanted)) state.pack = wanted;
   if (!pack()) state.pack = 'paragliding';
   if (!(state.method === 'bank' || state.method === 'site' && pay.payOnSite)) state.method = 'bank';
   let step = 1;
+  /* buổi đang áp dụng: gói bay đêm chỉ có buổi tối, đổi lại gói khác thì về đúng buổi khách đã chọn */
+  const session = () => { const all = FVN.sessions(pack()); return all.includes(state.session) ? state.session : all[0]; };
+  const atSession = s => s ? 'buổi ' + s.toLowerCase() : '';
+  function renderSession() {
+    const box = $('#session'), all = FVN.sessions(pack());
+    if (box.dataset.all !== all.join()) {
+      box.dataset.all = all.join();
+      box.innerHTML = all.map(v => `<label><input type="radio" name="session" value="${v}"><span>${v}</span></label>`).join('');
+    }
+    $$('input', box).forEach(r => r.checked = r.value === session());
+  }
 
   /* ---------- tiền ---------- */
   function lines() {
@@ -58,15 +69,16 @@
 
   function summary() {
     const p = pack();
+    renderSession();
     $('#sumPhoto').src = `media/thumb/${p.photo}.jpg`;
     $('#sumName').textContent = p.name;
-    $('#sumWhen').textContent = [vnDate(state.date) || 'Chưa chọn ngày', state.guests + ' khách'].join(' · ');
+    $('#sumWhen').textContent = [vnDate(state.date) || 'Chưa chọn ngày', atSession(session()), state.guests + ' khách'].join(' · ');
     $('#sumLines').innerHTML = lines().map(([t, v]) => `<li><span>${t}</span><span>${money(v)}</span></li>`).join('');
     $('#sumTotal').textContent = money(total());
     const day = state.date ? new Date(state.date + 'T12:00:00').toLocaleDateString('vi-VN', {weekday: 'short'}) + ' ' + vnDate(state.date) : 'Chưa chọn ngày';
     $('#h1Pack').textContent = p.name;
     $('#heldName').textContent = p.name;
-    $('#heldWhen').textContent = `· ${day} · ${state.guests} khách`;
+    $('#heldWhen').textContent = `· ${day} · ${atSession(session())} · ${state.guests} khách`;
     $('#billLines').innerHTML = $('#sumLines').innerHTML;
     $('#billTotal').textContent = money(total());
     $('#pay').textContent = `Đặt bay ${money(total())}`;
@@ -146,7 +158,7 @@
     return 'FVN-' + iso(new Date()).slice(2).replace(/-/g, '') + '-' + [...r].map(x => abc[x % abc.length]).join('');
   }
   const orderText = o => [
-    `ĐƠN ĐẶT BAY ${o.code}`, `${o.packName} × ${o.guests} khách`, `Ngày ${vnDate(o.date)}, giờ bay nhờ Fly Vietnam báo sau`,
+    `ĐƠN ĐẶT BAY ${o.code}`, `${o.packName} × ${o.guests} khách`, [`Ngày ${vnDate(o.date)}`, atSession(o.session), 'giờ chính xác nhờ Fly Vietnam báo sau'].filter(Boolean).join(', '),
     ...o.lines.map(([t, v]) => `- ${t}: ${money(v)}`), `Tổng: ${money(o.total)}`, `Thanh toán: ${o.methodName}`,
     `Người đặt: ${o.name}, ${phoneText(o)}`, o.channel ? `Nhắn lại cho tôi qua ${o.channel}` : '', `Đón khách: ${pickupText(o)}`,
     `Cân nặng: ${o.weights.join(', ')} kg`, o.note ? 'Ghi chú: ' + o.note : ''
@@ -165,7 +177,7 @@
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fly Vietnam//Dat bay//VI', 'BEGIN:VEVENT',
       `UID:${o.code}@flyvietnam`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
       `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${iso(next).replace(/-/g, '')}`, `SUMMARY:${clean('Bay cùng Fly Vietnam: ' + o.packName)}`,
-      `DESCRIPTION:${clean('Mã đơn ' + o.code + ' (chờ xác nhận). Hotline ' + company.phone)}`,
+      `DESCRIPTION:${clean(['Mã đơn ' + o.code + ' (chờ xác nhận)', atSession(o.session), 'Hotline ' + company.phone].filter(Boolean).join('. '))}`,
       `LOCATION:${clean(company.address)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     download(new Blob([ics], {type: 'text/calendar'}), o.code + '.ics');
   }
@@ -219,7 +231,7 @@
       </div>
       ${payBox(o)}
       <dl class="review">
-        ${row('Gói', `${o.packName} × ${o.guests} khách`)}${row('Ngày bay', vnDate(o.date))}${row('Giờ bay', 'Được báo sau')}
+        ${row('Gói', `${o.packName} × ${o.guests} khách`)}${row('Ngày bay', vnDate(o.date))}${o.session ? row('Buổi bay', o.session) : ''}${row('Giờ bay', 'Được báo sau')}
         ${o.lines.map(([t, v]) => row(t, money(v))).join('')}${row('Tổng cộng', money(o.total))}${row('Thanh toán', o.methodName)}
         ${row('Người đặt', `${o.name}, ${phoneText(o)}`)}${row('Đón khách', pickupText(o))}${row('Hotline', company.phone)}
       </dl>
@@ -265,7 +277,7 @@
   }
 
   function submit() {
-    const o = {...state, code: newCode(), packName: pack().name, lines: lines(), total: total(), methodName: methods.find(m => m.id === state.method).title, created: Date.now()};
+    const o = {...state, session: session(), code: newCode(), packName: pack().name, lines: lines(), total: total(), methodName: methods.find(m => m.id === state.method).title, created: Date.now()};
     store.set('fvn-orders', [o, ...(store.get('fvn-orders') || [])].slice(0, 5));
     /* xoá sạch form để bấm "quay lại" không tạo ra đơn thứ hai */
     Object.assign(state, fresh());

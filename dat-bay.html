@@ -32,7 +32,11 @@
           <div class="choices" id="packages"></div>
         </fieldset>
         <div class="fields">
-          <label class="field">Ngày bay<input type="date" name="date" required><span class="err" data-err="date"></span><small>Giờ bay được báo sau, tuỳ thời tiết và gió trong ngày.</small></label>
+          <label class="field">Ngày bay<input type="date" name="date" required><span class="err" data-err="date"></span></label>
+          <div class="field" role="group" aria-labelledby="sessionLabel"><span id="sessionLabel">Buổi bay</span>
+            <div class="buoi" id="session"></div>
+            <small>Giờ chính xác được báo sau, tuỳ thời tiết và gió.</small>
+          </div>
           <div class="field">Số khách
             <div class="stepper"><button type="button" data-qty="guests" data-d="-1" aria-label="Bớt một khách">−</button><output id="guests" aria-live="polite">1</output><button type="button" data-qty="guests" data-d="1" aria-label="Thêm một khách">+</button></div>
           </div>

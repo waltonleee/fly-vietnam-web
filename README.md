@@ -17,6 +17,8 @@ Rồi mở http://localhost:4180
 - `index.html` và các trang `.html`: nội dung từng trang
 - `css/`, `js/`: giao diện và chức năng (giá, gói bay, liên hệ nằm trong `js/data.js`)
 - `media/`: logo, ảnh, video
+- `gioi-thieu.html`: giới thiệu công ty, sự kiện và đối tác, nội dung ở `FVN.about` trong `js/data.js`
+- `dich-vu.html` và `du-luon.html`, `paramotor.html`, `hike-and-fly.html`, `heritage-ride.html`: trang dịch vụ, nội dung ở `FVN.services` trong `js/data.js`, dựng bằng `js/service.js`
 - `quy-trinh-bay.html`: quy trình một chuyến bay, mở từ nút "Trải nghiệm" ở trang chủ
 
 ## Bản quyền

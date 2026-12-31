@@ -54,7 +54,7 @@ $('#details').innerHTML = FVN.packages.map(p => `<article class="detail" id="${p
     </dl>
     <ul class="route" aria-label="Cung đường bay">${p.route.map(r => `<li>${r}</li>`).join('')}</ul>
     <details><summary>Giá đã gồm những gì</summary><ul class="ticks">${[...p.extra, ...FVN.includes].map(x => `<li>${x}</li>`).join('')}</ul></details>
-    <a class="btn" href="dat-bay.html?goi=${p.id}">Đặt gói này</a>
+    <div class="detail-cta"><a class="btn" href="dat-bay.html?goi=${p.id}">Đặt gói này</a><a class="more" href="${p.kind === 'pg' ? 'du-luon.html' : 'paramotor.html#' + p.id}">Chi tiết dịch vụ ${arrow}</a></div>
   </div>
 </article>`).join('');
 $('#addons').innerHTML = FVN.addons.map(a => `<div class="box" data-reveal><h3>${a.name}</h3><p>${a.desc}</p><p class="price">${money(a.price)}</p></div>`).join('');

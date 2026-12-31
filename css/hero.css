@@ -6,7 +6,7 @@
 .sky-bg{z-index:0;transform:translate3d(calc(var(--mx) * -10px),calc(var(--p) * 22% - var(--my) * 6px),0) scale(calc(1.03 + var(--p) * .16))}
 .sky-photo{width:100%;height:100%;transform-origin:50% 86%}
 .sky-bg::after{content:'';position:absolute;inset:-4% -2%;background:linear-gradient(180deg,rgba(8,34,66,.45),rgba(8,34,66,0) 24%,rgba(8,30,58,0) 56%,rgba(10,32,60,.55) 82%,rgba(12,34,62,.85))}
-.glare{position:absolute;left:51.8%;top:48%;width:22%;height:13%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,196,.75),rgba(255,214,150,.25) 55%,transparent);mix-blend-mode:screen}
+.glare{position:absolute;left:90%;top:24%;width:22%;height:13%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,196,.75),rgba(255,214,150,.25) 55%,transparent);mix-blend-mode:screen}
 
 .sky-title{position:absolute;z-index:1;left:0;right:0;bottom:calc(166px + env(safe-area-inset-bottom));text-align:center;text-transform:uppercase;font-size:min(10.6vw,14.2svh);line-height:.92;font-weight:700;letter-spacing:-.045em;font-optical-sizing:auto;filter:drop-shadow(0 4px 26px rgba(6,24,48,.35));transform:translate3d(calc(var(--mx) * -4px),calc(var(--p) * 30vh),0);opacity:calc(1 - var(--p) * 1.5)}
 .sky-title .ln{display:block;overflow:hidden;padding:.02em .08em .03em;margin-block:-.02em}
@@ -15,12 +15,18 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .sky-rig{z-index:2}
-/* vị trí lấy từ ảnh gốc, do _src/tach-du.ps1 in ra */
-.rig{position:absolute;left:45.729%;top:27.454%;width:11.302%;transform:translate3d(calc(var(--mx) * 28px),calc(var(--p) * 46vh + var(--my) * 16px),0) scale(calc(1 + var(--p) * 1.1))}
-.rig img{width:100%;height:auto;transform-origin:50% 8%}
+/* mỗi cánh dù một lớp, cỡ tính theo --u để luôn nằm gọn giữa đầu trang và chữ lớn.
+   Lớp gần trôi theo chuột và cuộn trang nhiều hơn lớp xa. */
+.sky{--u:min(1vw,1.6svh)}
+.fly{position:absolute;--dx:20px;--drop:36vh;--grow:.7;transform:translate3d(calc(var(--mx) * var(--dx)),calc(var(--p) * var(--drop) + var(--my) * var(--dx) * .6),0) scale(calc(1 + var(--p) * var(--grow)))}
+.fly img{width:100%;height:auto;transform-origin:50% 8%}
+.fly-pg{left:calc(50% - var(--u) * 44);top:max(12.5svh,98px);width:calc(var(--u) * 27);--dx:30px;--drop:46vh;--grow:.9}
+.fly-pm{left:calc(50% + var(--u) * 6);top:max(15svh,104px);width:calc(var(--u) * 22);--dx:22px;--drop:40vh}
+.fly-mid{left:calc(50% + var(--u) * 32);top:27svh;width:calc(var(--u) * 10);--dx:12px;--drop:28vh;--grow:.4}
+.fly-far{left:calc(50% - var(--u) * 11);top:max(12.5svh,98px);width:calc(var(--u) * 10);--dx:6px;--drop:20vh;--grow:.25}
 
 .sky-foot{position:absolute;z-index:3;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));padding-inline:var(--pad)}
-.quick{display:grid;grid-template-columns:1.5fr 1.15fr 1fr .9fr 1.15fr;gap:clamp(10px,1.8vw,26px);align-items:end;width:min(1334px,100%);margin-inline:auto;background:#fff;color:var(--ink);padding:14px clamp(14px,3.4vw,54px) 18px}
+.quick{display:grid;grid-template-columns:1.4fr 1.15fr .85fr 1fr .9fr 1.25fr;gap:clamp(10px,1.8vw,26px);align-items:end;width:min(1334px,100%);margin-inline:auto;background:#fff;color:var(--ink);padding:14px clamp(14px,3.4vw,54px) 18px}
 .quick>label,.quick>div{display:flex;flex-direction:column;gap:5px;min-width:0}
 .quick span{font-size:12.5px;font-weight:600;color:var(--soft);white-space:nowrap}
 .quick span b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
@@ -50,21 +56,29 @@
 .hold[aria-pressed=true]::after{display:none}
 
 /* ---------- chuyển động "bay lên": chỉ bắt đầu khi ảnh đã tải xong (.go) ---------- */
-.js .sky:not(.go) :is(.sky-photo,.rig,.sky-title,.quick,.sky-tools){visibility:hidden}
+.js .sky:not(.go) :is(.sky-photo,.fly,.sky-title,.quick,.sky-tools){visibility:hidden}
 .sky.go .sky-photo{animation:ascend 3.4s cubic-bezier(.16,.72,.2,1) both}
-.sky.go .rig img{animation:takeoff 3.2s .15s cubic-bezier(.2,.66,.18,1) both,sway 7.5s 3.35s ease-in-out infinite}
+.sky.go .fly-pg img{animation:takeoff 3.2s .15s cubic-bezier(.2,.66,.18,1) both,sway 7.5s 3.35s ease-in-out infinite}
+.sky.go .fly-pm img{animation:takeoff-r 3s .35s cubic-bezier(.2,.66,.18,1) both,sway 8.5s 3.35s ease-in-out infinite reverse}
+.sky.go .fly-mid img{animation:rise 2.8s .9s cubic-bezier(.2,.66,.18,1) both,sway 10s 3.7s ease-in-out infinite}
+.sky.go .fly-far img{animation:rise 2.8s 1.2s cubic-bezier(.2,.66,.18,1) both,sway 12s 4s ease-in-out infinite reverse}
 .sky.go .sky-title .ln>span{animation:lift 1.3s 1.15s var(--ease) both}
 .sky.go .sky-title .ln:nth-child(2)>span{animation-delay:1.32s}
 .sky.go .quick{animation:dock 1s 1.9s var(--ease) both}
 .sky.go .sky-tools{animation:fade 1s 2.3s both}
 .sky.go .glare{animation:shimmer 5s ease-in-out infinite}
-.sky.still .rig img,.sky.still .glare{animation-play-state:paused}
+.sky.still .fly img,.sky.still .glare{animation-play-state:paused}
 
 @keyframes ascend{from{transform:scale(1.55);filter:brightness(.55) saturate(.8)}to{transform:none;filter:none}}
 @keyframes takeoff{
-  from{transform:translate(-55%,230%) rotate(-11deg) scale(3)}
-  55%{transform:translate(9%,32%) rotate(5deg) scale(1.55)}
+  from{transform:translate(-30%,190%) rotate(-10deg) scale(2)}
+  55%{transform:translate(6%,28%) rotate(4deg) scale(1.3)}
   to{transform:none}}
+@keyframes takeoff-r{
+  from{transform:translate(45%,230%) rotate(9deg) scale(1.9)}
+  55%{transform:translate(-6%,30%) rotate(-4deg) scale(1.28)}
+  to{transform:none}}
+@keyframes rise{from{transform:translateY(160%) scale(.7);opacity:0}}
 @keyframes sway{0%,100%{transform:none}30%{transform:translate(2%,-4%) rotate(1.6deg)}65%{transform:translate(-2.4%,1.5%) rotate(-1.4deg)}}
 @keyframes lift{from{transform:translateY(108%)}}
 @keyframes dock{from{transform:translateY(160%);opacity:0}}
@@ -72,27 +86,57 @@
 
 @media (min-width:761px) and (max-width:1020px){
   .quick{grid-template-columns:1fr 1fr 1fr}
-  .quick .q-go{grid-column:span 2}
   .sky-title{bottom:262px}
   .sky-tools{bottom:auto;top:104px}
+  .fly-pg{left:3vw;top:21svh;width:min(29vw,30svh)}
+  .fly-pm{left:56vw;top:23svh;width:min(24vw,26svh)}
+  .fly-mid{left:82vw;top:31svh;width:min(12vw,13svh)}
+  .fly-far{left:37vw;top:20svh;width:min(12vw,13svh)}
 }
+/* laptop hẹp: thu khoảng cách cho tên gói không bị cắt, đưa nút xem lên trên cho khỏi đè chữ lớn */
+@media (min-width:1021px) and (max-width:1220px){
+  .quick{gap:10px;padding-inline:14px;grid-template-columns:1.6fr 1.15fr .85fr 1fr .9fr 1.15fr}
+  .quick select,.quick input{padding-left:10px}
+  .quick select{padding-right:30px;background-position:right 9px center}
+  .quick .q-go>span,.quick .q-go>span b{font-size:12px}
+  .sky-tools{bottom:auto;top:104px}
+  .fly-pm{top:23svh}
+}
+@media (max-width:340px){.quick .q-go>span{font-size:11px}.quick .q-go>span b{font-size:12px}}
 @media (max-width:760px){
   .sky-title{font-size:min(17.4vw,12svh);bottom:calc(266px + env(safe-area-inset-bottom))}
   .sky-foot{bottom:calc(18px + env(safe-area-inset-bottom))}
   .quick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 12px 12px}
   .quick>label,.quick>div{gap:3px}
-  .q-pack{grid-column:1/-1}
-  .quick select,.quick input,.q-step,.q-hours output,.quick .q-go>button{height:44px}
+  .q-pack{grid-column:1/-1;grid-row:1}
+  /* giờ hoạt động nằm cùng dòng với chữ "Gói bay" cho thanh khỏi cao thêm */
+  .quick>.q-hours{grid-column:1/-1;grid-row:1;align-self:start;justify-self:end;flex-direction:row;align-items:baseline;gap:5px}
+  .quick>.q-hours output{height:auto;padding:0;background:none;font-size:12.5px}
+  .quick select,.quick input,.q-step,.quick .q-go>button{height:44px}
   .quick select,.quick input{font-size:16px;padding-left:10px}
   .quick .q-go>button{font-size:15px}
   .sky-tools{bottom:auto;top:84px;left:var(--pad);justify-content:flex-end;flex-wrap:wrap;gap:8px}
   .sky-tools .watch{font-size:13px;padding:0 14px}
+  .fly-pg{left:1vw;top:19svh;width:min(54vw,28svh)}
+  .fly-pm{left:54vw;top:28svh;width:min(43vw,22svh)}
+  .fly-far{left:62vw;top:18.5svh;width:min(22vw,11svh)}
+  .fly-mid{display:none}
 }
 @media (max-height:560px) and (min-width:1021px){.sky-title{font-size:12svh;bottom:140px}.sky-tools{display:none}}
 /* điện thoại màn thấp: nhấc dù lên, chữ nhỏ lại để không đè nhau */
 @media (max-width:760px) and (max-height:700px){
-  .rig{top:19%}
+  .fly-pg{top:138px;width:min(40vw,22svh)}
+  .fly-pm{top:164px;width:min(34vw,19svh)}
+  .fly-far{top:136px}
   .sky-title{font-size:min(15vw,9.4svh);bottom:calc(262px + env(safe-area-inset-bottom))}
+}
+
+/* điện thoại xoay ngang: cánh dù né hàng nút ở trên */
+@media (max-height:500px) and (orientation:landscape){
+  .fly-pg{top:104px}
+  .fly-pm{left:68vw;top:162px;width:15vw}
+  .fly-mid{display:none}
+  .fly-far{top:100px}
 }
 
 /* lớp phủ toàn màn hình chứa phần chữ chuyển động */

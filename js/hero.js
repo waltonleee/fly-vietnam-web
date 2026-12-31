@@ -38,7 +38,7 @@
     scrolled();
   }
 
-  /* thanh đặt lịch: đúng bước 1 của trang đặt bay (gói, ngày, số khách); giờ bay được báo sau */
+  /* thanh đặt lịch: đúng bước 1 của trang đặt bay (gói, ngày, buổi, số khách); giờ chính xác được báo sau */
   const form = $('.quick', sky), pick = form.elements.goi, date = form.elements.date;
   const out = $('.q-step output', form), alertBox = $('[role=alert]', form);
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -46,6 +46,8 @@
   try { draft = JSON.parse(sessionStorage.getItem('fvn-draft')) || {}; } catch { /* chế độ riêng tư */ }
   let guests = Math.min(10, Math.max(1, draft.guests || 1));
   const pack = () => FVN.packages.find(p => p.id === pick.value);
+  const buoi = form.elements.buoi;
+  let session = draft.session || 'Sáng';                 // buổi khách muốn, giữ lại khi đổi qua gói bay đêm
 
   pick.innerHTML = FVN.packages.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
   if (FVN.packages.some(p => p.id === draft.pack)) pick.value = draft.pack;
@@ -58,6 +60,9 @@
     $$('.q-step button', form).forEach(b => b.disabled = +b.dataset.d < 0 ? guests <= 1 : guests >= 10);
     $('.q-total', form).textContent = money(pack().price * guests);
     form.elements.hours.value = pack().hours;
+    const all = FVN.sessions(pack());
+    buoi.innerHTML = all.map(v => `<option>${v}</option>`).join('');
+    buoi.value = all.includes(session) ? session : all[0];
   }
   function mark(bad) {
     const label = $('[data-label="date"]', form);
@@ -69,6 +74,7 @@
 
   sync();
   pick.addEventListener('change', sync);
+  buoi.addEventListener('change', () => { session = buoi.value; });
   date.addEventListener('input', () => mark(false));
   $('.q-step', form).addEventListener('click', e => {
     const b = e.target.closest('[data-d]');
@@ -80,7 +86,7 @@
     const bad = !date.value || date.value < date.min || date.value > date.max;
     mark(bad);
     if (bad) return date.focus();
-    Object.assign(draft, {pack: pick.value, date: date.value, guests});
+    Object.assign(draft, {pack: pick.value, date: date.value, session, guests});
     delete draft.slot;
     /* bớt khách thì lượt quay flycam đã chọn trước đó không còn khớp */
     if (Object.values(draft.addons || {}).reduce((a, b) => a + b, 0) > guests) draft.addons = {};

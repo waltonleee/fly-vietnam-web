@@ -52,6 +52,12 @@ $('#info').innerHTML = [
   ['Mạng xã hội', 'Fanpage: ' + c.fanpage]
 ].map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
 
+const dv = new URLSearchParams(location.search).get('dv');
+if (dv) {
+  $('#ask').elements.msg.value = `Tôi muốn hỏi lịch và giá ${dv.slice(0, 60)}. Ngày dự kiến: … Số người: …`;
+  $('#ask').scrollIntoView({behavior: 'instant', block: 'center'});
+}
+
 $('#ask').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, name = f.elements.name.value.trim(), msg = f.elements.msg.value.trim();

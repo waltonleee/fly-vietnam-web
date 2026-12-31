@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giới thiệu · Fly Vietnam</title>
+<meta name="description" content="Fly Vietnam Paragliding: công ty dù lượn tại Nha Trang và Phú Quốc, cách hoạt động, sự kiện đã tham gia và đối tác.">
+<meta name="theme-color" content="#2A3444">
+<link rel="icon" type="image/png" href="media/brand/icon.png">
+<link rel="apple-touch-icon" href="media/brand/icon-apple.png">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+<section class="svc-hero">
+  <img src="media/photo/ve-chung-toi.jpg" alt="Hai cánh dù lượn có động cơ trên núi và sông ở Nha Trang" fetchpriority="high">
+  <div class="wrap">
+    <h1><span class="ln"><span>Chúng tôi là</span></span><span class="ln"><span>Fly Vietnam</span></span></h1>
+    <p>Dịch vụ dù lượn tại Nha Trang và Phú Quốc.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap about-story">
+    <h2 data-reveal>Tiên phong cho hành trình sống trọn tự do</h2>
+    <div id="story" data-reveal></div>
+  </div>
+</section>
+
+<section class="sec navy">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Giá trị cốt lõi</h2></div>
+    <ul class="values" id="values"></ul>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Cách chúng tôi hoạt động</h2><a class="more" href="an-toan.html">Quy trình an toàn <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+    <ol class="steps" id="how"></ol>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Hồ sơ pháp lý</h2></div>
+    <p class="lead" data-reveal>Fly Vietnam Paragliding là đơn vị đầu tiên trên cả nước đáp ứng đầy đủ các quy định pháp lý của Nhà nước.</p>
+    <div class="companies" id="companies"></div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Sự kiện đã đến biểu diễn</h2></div>
+    <div class="events two" data-events="performed"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Sự kiện tổ chức và tham gia</h2></div>
+    <div class="events" data-events="joined"></div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2>Đối tác đã làm việc cùng</h2></div>
+    <ul class="partners" id="partners"></ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" data-reveal>
+    <h2>Muốn hợp tác cùng chúng tôi?</h2>
+    <a class="btn navy" href="lien-he.html">Liên hệ</a>
+  </div>
+</section>
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+const a = FVN.about;
+$('#story').innerHTML = a.story.map(p => `<p>${p}</p>`).join('');
+$('#values').innerHTML = a.values.map(v => `<li data-reveal>${v}</li>`).join('');
+$('#how').innerHTML = a.how.map(([t, d], i) => `<li data-reveal><b>${i + 1}</b><h3>${t}</h3><p>${d}</p></li>`).join('');
+$('#companies').innerHTML = a.companies.map(([place, name, licence, work]) =>
+  `<article data-reveal><h3>${place}</h3><p><strong>${name}</strong></p><p>${licence}</p><p>${work}</p></article>`).join('');
+$('#partners').innerHTML = a.partners.map(([f, name]) => `<li data-reveal><img src="media/partner/${f}.png" alt="${name}" loading="lazy"></li>`).join('');
+
+/* bấm vào ảnh nào cũng xem lần lượt được cả sáu sự kiện */
+const events = [...a.performed, ...a.joined];
+$$('[data-events]').forEach(box => {
+  box.innerHTML = a[box.dataset.events].map(e => `<button type="button" data-reveal data-i="${events.indexOf(e)}" aria-label="Phóng to: ${e[2]} ${e[1]}">
+    <span class="tile"><img src="media/thumb/${e[0]}.jpg" alt="" loading="lazy"></span><b>${e[1]}</b><strong>${e[2]}</strong></button>`).join('');
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-i]');
+    if (b) viewer.photos(events.map(([f, y, t]) => [f, '', `${t} ${y}`]), +b.dataset.i);
+  });
+});
+reveal();
+</script>
+</body>
+</html>

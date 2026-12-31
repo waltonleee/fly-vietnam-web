@@ -5,7 +5,7 @@ const FVN = {
     address: 'Thôn Đắc Lộc, phường Bắc Nha Trang, tỉnh Khánh Hòa',
     phone: '0877 02 7777',
     phoneRaw: '0877027777',
-    email: 'flynhatrang@gmail.com',
+    email: 'support@flynhatrang.com',
     web: 'flynhatrang.com',
     fanpage: 'Fly Vietnam Paragliding',
     map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Fly Vietnam Paragliding Đắc Lộc Nha Trang')
@@ -26,7 +26,7 @@ const FVN = {
       duration: '10–15 phút', hours: '9:00–15:00', maxKg: 120,
       photo: 'hon-en-ba-canh', route: ['Đỉnh Hòn Én', 'Toàn cảnh Hòn Én', 'Hồ Đắc Lộc'],
       lead: 'Chạy đà từ sườn núi Hòn Én rồi lượn bằng gió, không tiếng động cơ.',
-      extra: ['Xe trung chuyển đến điểm cất cánh', 'Xe địa hình khám phá cung đèo dốc 6 km, khoảng 30 phút'] },
+      extra: ['Xe trung chuyển đến điểm cất cánh', 'Xe địa hình Land Cruiser 80 khám phá cung đèo dốc 6 km, khoảng 30 phút', 'Phi công thực hiện động tác nhào lộn theo yêu cầu'] },
     { id: 'advance', name: 'Advance Paramotor', sub: 'Dù lượn có động cơ', kind: 'pm', price: 2290000,
       duration: '10–15 phút', hours: '5:00–17:00', maxKg: 80,
       photo: 'dong-lua', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Cầu gỗ Phú Kiểng', 'Toàn cảnh Nha Trang'],
@@ -36,7 +36,7 @@ const FVN = {
       photo: 'vinh-nha-trang', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Tháp Bà', 'Hòn Chồng', 'Biển Trần Phú'],
       lead: 'Đường bay dài hơn, ra tận vịnh Nha Trang và dọc đường Trần Phú.', extra: [] },
     { id: 'night', name: 'Paramotor Night', sub: 'Bay đêm có động cơ', kind: 'pm', price: 4990000,
-      duration: '20–25 phút', hours: '18:00–20:00', maxKg: 80,
+      duration: '20–25 phút', hours: '18:00–20:00', sessions: ['Tối'], maxKg: 80,
       photo: 'bay-dem', route: ['Toàn cảnh Nha Trang', 'Biển Trần Phú', 'Tháp Trầm Hương'],
       lead: 'Bay khi thành phố đã lên đèn, ngắm bờ biển Trần Phú từ trên cao.', extra: [] }
   ],
@@ -53,6 +53,116 @@ const FVN = {
     { id: 'flycam', name: 'Flycam', price: 690000, desc: 'Quay bằng flycam lúc cất cánh, đang bay và hạ cánh.' },
     { id: 'flycam-video', name: 'Flycam video (quay và dựng)', price: 990000, desc: 'Gồm quay flycam và dựng thành video hoàn chỉnh.' }
   ],
+
+  /* Mỗi dịch vụ một trang, nội dung theo "28-8 Proposal VN". Giá và cung đường của các gói lấy ở "packages" phía trên.
+     photos: [tên tệp trong media/photo, chú thích]. steps: [tên bước, mô tả]. */
+  services: [
+    { id: 'du-luon', file: 'du-luon.html', name: 'Dù lượn không động cơ', title: ['Dù lượn', 'Hòn Én'],
+      line: 'Chạy đà từ sườn núi rồi lượn bằng gió, không tiếng động cơ.', hero: 'du-luon-nui', card: 'du-luon-canh-cam',
+      intro: 'Cánh dù làm bằng vải chuyên dụng, mang hình dạng cánh máy bay để tạo lực nâng. Bạn ngồi trong đai nối với cánh dù, bay đôi cùng phi công và cất cánh bằng cách chạy đà.',
+      facts: [['Thời gian bay', '10–15 phút'], ['Giờ hoạt động', '9:00–15:00'], ['Cân nặng', '20–120 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
+      packs: ['paragliding'], film: 'du-luon-hon-en',
+      steps: [
+        ['Đón tại trung tâm', 'Xe đón bạn từ trung tâm thành phố Nha Trang.'],
+        ['Lên đỉnh Hòn Én', 'Khoảng 30–40 phút trên xe địa hình Land Cruiser 80.'],
+        ['Kiểm tra an toàn', 'Phi công xem gió, trải dù, kiểm tra đai, mũ và hướng dẫn hiệu lệnh.'],
+        ['Chạy đà, cất cánh', 'Bạn chạy vài bước cùng phi công, cánh dù nâng cả hai lên khỏi sườn núi.'],
+        ['Lượn và ghi hình', 'GoPro quay suốt chuyến. Thích cảm giác mạnh thì yêu cầu phi công nhào lộn.'],
+        ['Hạ cánh', 'Đáp ngay tại điểm bay, nghỉ với nước, trái cây và nhận chứng chỉ.']
+      ],
+      notes: ['Hai khách bay chung được khi tổng cân nặng dưới 80 kg và thời tiết thuận lợi.'],
+      photos: [['du-luon-nui', 'Dù lượn bay đôi dọc sườn núi Hòn Én'], ['du-luon-canh-cam', 'Cánh dù cam trên dãy núi'], ['du-luon-bai-bay', 'Chuẩn bị tại bãi cất cánh'], ['hon-en-ba-canh', 'Ba cánh dù đỏ trên núi'], ['hon-en-ho', 'Bay đôi trên hồ Đắc Lộc'], ['hon-en-co', 'Bay đôi kèm cờ Việt Nam']] },
+
+    { id: 'paramotor', file: 'paramotor.html', name: 'Dù lượn có động cơ', title: ['Paramotor', 'Nha Trang'],
+      line: 'Cất cánh từ đồng lúa Vĩnh Phương, bay ra tận vịnh.', hero: 'paramotor-bien', card: 'paramotor-pho',
+      intro: 'Một động cơ nhỏ gắn sau lưng phi công tạo lực đẩy, không cần leo núi và đường bay linh hoạt hơn. Có ba gói để chọn, gồm cả bay đêm.',
+      facts: [['Thời gian bay', '10–25 phút'], ['Giờ hoạt động', '5:00–17:00, đêm 18:00–20:00'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
+      packs: ['advance', 'premium', 'night'], film: 'paramotor-nha-trang',
+      steps: [
+        ['Đón tại trung tâm', 'Xe đón bạn từ trung tâm thành phố Nha Trang.'],
+        ['Đến đồng Vĩnh Phương', 'Đường đi dễ, bãi cất cánh nằm ngay giữa đồng lúa.'],
+        ['Kiểm tra 11 bước', 'Nhiên liệu, gió, cánh dù, động cơ và đồ bảo hộ được kiểm tra trước mỗi chuyến.'],
+        ['Cất cánh', 'Phi công nâng dù, động cơ đẩy và bạn rời mặt đất sau vài bước đà.'],
+        ['Bay và ghi hình', 'Ngồi trong khung ghế và ngắm cảnh, GoPro quay suốt chuyến.'],
+        ['Hạ cánh', 'Đáp lại bãi cũ, nghỉ với nước, trái cây và nhận chứng chỉ.']
+      ],
+      notes: ['Mỗi chuyến chỉ một khách đi cùng phi công.'],
+      photos: [['paramotor-bien', 'Paramotor ngược nắng trên vịnh Nha Trang'], ['paramotor-pho', 'Paramotor trên bờ biển và thành phố'], ['paramotor-dem-pho', 'Paramotor bay đêm trên thành phố lên đèn'], ['dong-lua', 'Paramotor bay thấp trên đồng lúa'], ['song-cai', 'Cánh dù trên sông Cái'], ['vinh-nha-trang', 'Paramotor trên vịnh']],
+      also: { title: 'Paramotor tại Phú Quốc', text: 'Điểm bay Phú Quốc sắp mở, ngắm hoàng hôn trên biển. Gọi hotline để hỏi lịch.',
+        photos: [['pq-hoang-hon', 'Ngắm mặt trời lặn từ paramotor ở Phú Quốc'], ['pq-thi-tran', 'Bay đôi trên bờ biển Phú Quốc'], ['pq-ben-cang', 'Paramotor trên bến cảng Phú Quốc'], ['pq-bien-chieu', 'Biển chiều Phú Quốc nhìn từ paramotor']] } },
+
+    { id: 'hike', file: 'hike-and-fly.html', name: 'Hike & Fly', title: ['Hike & Fly'],
+      line: '3 tiếng leo núi, rồi bay dù lượn từ Hòn Én.', hero: 'hike-dinh-nui', card: 'hike-dinh-nui',
+      intro: 'Trekking cung đường rừng nguyên sơ của Hòn Én rồi thả mình giữa trời xanh bằng dù lượn. Hành trình dành cho người thích khám phá.',
+      facts: [['Leo núi', '3 tiếng'], ['Thời gian bay', '10–15 phút'], ['Cân nặng', '20–120 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
+      steps: [
+        ['Trekking Hòn Én', '3 tiếng đi bộ trên cung đường rừng, dừng ngắm thung lũng dọc đường.'],
+        ['Kiểm tra an toàn', 'Đến bãi cất cánh, phi công kiểm tra thiết bị và hướng dẫn bạn.'],
+        ['Bay dù lượn', 'Chạy đà từ sườn núi và nhìn lại cung đường vừa đi từ trên cao.'],
+        ['Hạ cánh', 'Nghỉ với nước, trái cây và nhận chứng chỉ hoàn thành chuyến bay.']
+      ],
+      notes: ['Mang giày thể thao đã quen chân, vì bạn đi bộ nhiều giờ.'],
+      photos: [['hike-dinh-nui', 'Dừng chân ngắm thung lũng trên đường lên Hòn Én'], ['hike-xe-doan', 'Đoàn khách trên đường lên núi'], ['du-luon-bai-bay', 'Chuẩn bị tại bãi cất cánh'], ['du-luon-canh-cam', 'Cánh dù cam trên dãy núi'], ['hon-en-thung-lung', 'Cánh dù trên thung lũng Đắc Lộc'], ['hon-en-toan-canh', 'Dãy núi quanh Hòn Én']] },
+
+    { id: 'ride', file: 'heritage-ride.html', name: 'Heritage Ride', title: ['Heritage Ride'],
+      line: '3 tiếng đạp xe qua đồng lúa Vĩnh Phương, rồi bay paramotor.', hero: 'ride-dong-lua', card: 'ride-dap-xe',
+      intro: 'Băng qua những cánh đồng vàng, gặp nét đẹp truyền thống địa phương trên một hành trình di sản, rồi nhìn lại tất cả từ trên cao.',
+      facts: [['Đạp xe', '3 tiếng'], ['Thời gian bay', '20–25 phút'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
+      route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Tháp Bà', 'Hòn Chồng', 'Biển Trần Phú'],
+      steps: [
+        ['Đạp xe đồng quê', '3 tiếng qua đồng lúa và đường làng Vĩnh Phương.'],
+        ['Kiểm tra an toàn', 'Về bãi cất cánh, phi công kiểm tra thiết bị theo quy trình 11 bước.'],
+        ['Bay paramotor Premium', 'Đường bay dài ra tận vịnh Nha Trang và dọc biển Trần Phú.'],
+        ['Hạ cánh', 'Nghỉ với nước, trái cây và nhận chứng chỉ hoàn thành chuyến bay.']
+      ],
+      notes: ['Giới hạn cân nặng áp dụng cho phần bay.'],
+      photos: [['ride-dong-lua', 'Paramotor trên đồng lúa lúc chiều'], ['ride-dap-xe', 'Đạp xe qua đồng Vĩnh Phương'], ['ride-nu-cuoi', 'Khách trên đường đạp xe'], ['ride-du-thuyen', 'Nhóm khách trên thuyền'], ['ruong-duong', 'Paramotor trên ruộng lúa và đường làng'], ['nui-dong-lua', 'Cất cánh từ đồng lúa dưới chân núi']] }
+  ],
+
+  /* Trang "Dịch vụ", phần vì sao chọn Fly Vietnam */
+  reasons: [
+    ['Được cấp phép', 'Đủ giấy chứng nhận kinh doanh hoạt động thể thao môn dù lượn.'],
+    ['Phi công và thiết bị', 'Phi công được đào tạo bài bản, cánh dù và thiết bị từ Gin Gliders.'],
+    ['Điểm bay riêng', 'Bãi bay chuyên biệt tại Vĩnh Phương và Đắc Lộc.'],
+    ['Đưa đón tận nơi', 'Xe đón trả từ trung tâm Nha Trang, có xe địa hình lên bãi cất cánh.'],
+    ['Trọn gói', 'GoPro, bảo hiểm, chứng chỉ, quà lưu niệm, nước và trái cây.'],
+    ['Từ năm 2021', 'Chuyên về dù lượn không động cơ và có động cơ.']
+  ],
+
+  /* Trang "Giới thiệu", nội dung theo "28-8 Proposal VN".
+     performed và joined: [ảnh trong media/photo, năm, tên sự kiện]. partners: [tệp trong media/partner, tên]. */
+  about: {
+    story: [
+      'Fly Vietnam Paragliding được sinh ra từ khát vọng biến giấc mơ chạm đến bầu trời thành hiện thực.',
+      'Thành lập từ năm 2021, chúng tôi hoạt động trong lĩnh vực thể thao hàng không mạo hiểm – giải trí, mang đến những chuyến bay paragliding (dù lượn không động cơ) và paramotor (dù lượn có động cơ) an toàn, chuyên nghiệp và tràn đầy hứng khởi.',
+      'Từ những bãi bay đẹp nhất ở Nha Trang cho đến những đường chân trời rực rỡ ở Phú Quốc, chúng tôi không chỉ trao cho bạn cảm giác tự do giữa bầu trời, mà còn mở ra một góc nhìn hoàn toàn mới về vẻ đẹp hùng vĩ của thiên nhiên Việt Nam.'
+    ],
+    values: ['An toàn', 'Chất lượng', 'Sáng tạo', 'Bền vững'],
+    how: [
+      ['Đặt lịch', 'Chọn gói, ngày và buổi bay trên web, hoặc gọi hotline, nhắn Zalo.'],
+      ['Báo giờ bay', 'Giờ chính xác được báo sau, tuỳ thời tiết và gió.'],
+      ['Đón khách', 'Xe đón bạn từ trung tâm Nha Trang và đưa tới điểm bay.'],
+      ['Kiểm tra an toàn', 'Phi công kiểm tra gió và thiết bị, hướng dẫn hiệu lệnh trước khi cất cánh.'],
+      ['Bay đôi cùng phi công', 'Bạn ngồi và ngắm cảnh, GoPro ghi lại toàn bộ chuyến bay.'],
+      ['Sau chuyến bay', 'Nghỉ với nước, trái cây, nhận chứng chỉ và quà lưu niệm.']
+    ],
+    companies: [
+      ['Nha Trang, tỉnh Khánh Hòa', 'Công ty TNHH Du lịch Thể thao Mạo hiểm Hòn Én', 'Giấy chứng nhận đủ điều kiện kinh doanh hoạt động thể thao môn dù lượn.', 'Dù lượn tại Hòn Én, paramotor tại Vĩnh Phương.'],
+      ['Phú Quốc, tỉnh An Giang', 'Công ty TNHH Du lịch Thể thao Giải trí Đảo Ngọc', 'Giấy chứng nhận đủ điều kiện kinh doanh hoạt động thể thao môn dù lượn có động cơ.', 'Paramotor, sắp mở.']
+    ],
+    performed: [
+      ['sk-khai-mac', '2023', 'Biểu diễn khai mạc Festival Biển Nha Trang – Khánh Hòa'],
+      ['sk-vung-tau', '2023', 'Tuần lễ Du lịch biển Bà Rịa – Vũng Tàu']
+    ],
+    joined: [
+      ['sk-appi', '2025', 'Khoá huấn luyện bay đôi APPI Tandem Training Course'],
+      ['sk-ha-canh-2023', '2023', 'Lễ hội dù lượn Nha Trang'],
+      ['sk-trao-giai', '2023', 'Giải hạ cánh chính xác Sài Gòn Chill'],
+      ['sk-le-hoi-2022', '2022', 'Lễ hội dù lượn Nha Trang']
+    ],
+    partners: [['sun-group', 'Sun Group'], ['vingroup', 'Vingroup'], ['libera', 'Libera Nha Trang'], ['bia-saigon', 'Bia Saigon Chill'],
+      ['tandem-team', 'Paragliding Tandem Team Südtirol'], ['go', 'Đối tác của Fly Vietnam'], ['gin', 'Gin Gliders'], ['marmoris', 'Marmoris Yachting']]
+  },
 
   films: [
     { id: 'du-luon-hon-en', title: 'Dù lượn Hòn Én', desc: 'Cất cánh từ đỉnh núi, lượn giữa thung lũng và biển.', time: '2:05' },
@@ -141,5 +251,8 @@ const FVN = {
     ['Có tạo hình trái tim trên không được không?', 'Được, phi công sẵn sàng hỗ trợ để bạn có ảnh như ý.']
   ]
 };
+
+/* buổi khách được chọn khi đặt; gói không ghi riêng thì chọn sáng hoặc chiều */
+FVN.sessions = p => p.sessions || ['Sáng', 'Chiều'];
 
 const money = n => n.toLocaleString('vi-VN') + ' đ';
