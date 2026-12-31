@@ -212,7 +212,7 @@
     const url = ready && `https://img.vietqr.io/image/${encodeURIComponent(b.bin)}-${encodeURIComponent(b.account)}-qr_only.png?amount=${o.total}&addInfo=${encodeURIComponent(o.code)}&accountName=${encodeURIComponent(b.holder)}`;
     const missing = 'Chưa khai báo';
     return `<section class="pay-box"><div class="pay-head"><h2>Chuyển khoản</h2><p class="amount">${money(o.total)}</p></div>
-      <p class="pay-note">${o.reported ? 'Bạn đã báo chuyển khoản. Fly Vietnam sẽ đối soát và nhắn lại cho bạn.' : 'Chỉ chuyển sau khi Fly Vietnam xác nhận đơn và báo giờ bay.'}</p>
+      <p class="pay-note">Chỉ chuyển sau khi Fly Vietnam xác nhận đơn và báo giờ bay.</p>
       <div class="pay">
         <div class="qr">${ready ? `<img alt="Mã QR chuyển khoản ${money(o.total)}, nội dung ${o.code}" src="${esc(url)}">` : '<span>Mã QR mẫu<br>Chưa khai báo tài khoản nhận tiền, nên chưa chuyển khoản được.</span>'}</div>
         <dl class="review">
@@ -221,25 +221,67 @@
         </dl>
       </div>
       <div class="send">
-        <button type="button" class="btn" data-act="paid" ${ready ? '' : 'disabled'}>${o.reported ? 'Gửi lại biên lai' : 'Tôi đã chuyển khoản'}</button>
+        <button type="button" class="btn" data-act="paid" ${ready ? '' : 'disabled'}>Tôi đã chuyển khoản</button>
         ${ready ? `<button type="button" class="btn line" data-act="qr" data-url="${esc(url)}">Lưu ảnh QR</button>` : ''}
       </div></section>`;
   }
 
-  function ticket(o, moveTo = true) {
+  const BEFORE = ['Đợi Fly Vietnam xác nhận và báo giờ bay rồi mới đến.', 'Mang giày thể thao, không đi dép.',
+    'Không nhận người có bệnh tim mạch, huyết áp hoặc hen suyễn, phụ nữ mang thai, người đã uống rượu bia hoặc dùng chất kích thích.',
+    'Giờ bay có thể đổi theo thời tiết và gió.'].map(t => `<li>${t}</li>`).join('');
+
+  /* Sau khi khách báo chuyển khoản. Web không biết tiền đã về hay chưa nên chỉ ghi là đang chờ đối soát. */
+  const sendButtons = `<div class="send"><button type="button" class="btn line" data-act="zalo">Gửi đơn qua Zalo</button><button type="button" class="btn line" data-act="mail">Gửi qua email</button></div>`;
+  const reportedBox = o => `<div class="notice when"><span>Ngày bay</span><b>${vnDate(o.date)}</b>
+      ${o.session ? `<p><span>Buổi bay</span>: <span>${o.session}</span></p>` : ''}<p>Giờ bay sẽ được Fly Vietnam báo cho bạn.</p>
+      <p><span>Đón khách</span>: <span>${esc(pickupText(o))}</span></p></div>
+    <section class="pay-box"><div class="pay-head"><h2>Đang chờ Fly Vietnam đối soát</h2><p class="amount">${money(o.total)}</p></div>
+      <p class="pay-note">Bạn đã báo chuyển khoản. Fly Vietnam sẽ đối soát và nhắn lại cho bạn.</p>
+      <div class="send"><button type="button" class="btn" data-act="paid">Gửi lại biên lai</button></div></section>
+    <section class="pay-box"><h2>Chưa gửi đơn đặt bay?</h2><p class="pay-note">Gửi đơn để Fly Vietnam có đủ thông tin chuyến bay.</p>${sendButtons}</section>
+    <section class="pay-box"><h2>Trước khi bay</h2><ul class="ticks">${BEFORE}</ul></section>`;
+
+  /* Phiếu in: bố cục riêng cho một tờ A4, chỉ hiện khi in. Phần cắt cuối tờ dành cho nhân viên nên luôn là tiếng Việt. */
+  function voucher(o) {
+    const item = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+    const own = v => `<span translate="no">${esc(v)}</span>`;
+    const b = pay.bank, owing = o.method === 'bank' && !o.reported, ready = owing && Boolean(b.bin && b.account);
+    const paid = o.method !== 'bank' ? 'Trả khi đến điểm bay' : o.reported ? 'Đã báo chuyển khoản, chờ đối soát' : 'Chưa thanh toán';
+    return `<article class="voucher">
+      <header><img src="media/brand/flyvietnam-mau.png" alt="Fly Vietnam" width="1416" height="432">
+        <div><h2>Phiếu đặt bay</h2><p class="v-state">${o.reported ? 'Đã báo chuyển khoản' : 'Chờ xác nhận'}</p></div></header>
+      <div class="v-rule" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="v-top"><h3>${o.packName}</h3><dl>${item('Mã đặt chỗ', own(o.code))}</dl></div>
+      <dl class="v-row v-four">${item('Ngày bay', vnDate(o.date))}${item('Buổi bay', o.session || 'Được báo sau')}${item('Giờ bay', 'Được báo sau')}${item('Số khách', o.guests)}</dl>
+      <dl class="v-row v-two">${item('Người đặt', `${own(o.name)}<br>${own(phoneText(o))}${o.channel ? ' · ' + own(o.channel) : ''}`)}${item('Đón khách', esc(pickupText(o)))}</dl>
+      <dl class="v-weights"><div><dt>Cân nặng từng khách</dt></div>${o.weights.map((w, i) => item(`Khách ${i + 1}`, `${esc(w)} kg`)).join('')}</dl>
+      ${o.note ? `<dl class="v-note">${item('Ghi chú', own(o.note))}</dl>` : ''}
+      <table class="v-price">${o.lines.map(([t, v]) => `<tr><td>${t}</td><td>${money(v)}</td></tr>`).join('')}<tr class="v-sum"><td>Tổng cộng</td><td>${money(o.total)}</td></tr></table>
+      <dl class="v-row v-two">${item('Thanh toán', o.methodName)}${item('Trạng thái', paid)}</dl>
+      ${ready ? `<div class="v-bank"><img src="https://img.vietqr.io/image/${encodeURIComponent(b.bin)}-${encodeURIComponent(b.account)}-qr_only.png?amount=${o.total}&addInfo=${encodeURIComponent(o.code)}&accountName=${encodeURIComponent(b.holder)}" alt="" onerror="this.remove()">
+        <div><dl>${item('Ngân hàng', own(b.name))}${item('Số tài khoản', own(b.account))}${item('Chủ tài khoản', own(b.holder))}${item('Nội dung chuyển khoản', own(o.code))}</dl>
+        <p>Chỉ chuyển sau khi Fly Vietnam xác nhận đơn và báo giờ bay.</p></div></div>` : ''}
+      <section class="v-before"><h4>Trước khi bay</h4><ul>${BEFORE}</ul></section>
+      <footer><p><b>${company.legal}</b><br>${company.address}</p><p>Hotline ${company.phone}<br>${company.email}</p></footer>
+      <section class="v-stub" translate="no"><h4>Phần dành cho nhân viên</h4>
+        <dl>${item('Mã', esc(o.code))}${item('Khách', esc(`${o.name} · ${phoneText(o)}`))}${item('Gói', esc(`${o.packName} × ${o.guests}`))}${item('Ngày, buổi', esc([vnDate(o.date), o.session].filter(Boolean).join(' · ')))}${item('Cân nặng', esc(o.weights.join(', ') + ' kg'))}${item('Đón', esc(pickupText(o)))}${item('Tiền', esc(`${money(o.total)} · ${paid.toLowerCase()}`))}</dl></section>
+    </article>`;
+  }
+
+  function ticket(o) {
     const stages = methods.find(m => m.id === o.method)?.stages || [];
-    const now = o.reported ? 2 : 0;
+    const reported = o.method === 'bank' && Boolean(o.reported), now = reported ? 2 : 0;
     $('#done').innerHTML = `<div class="ticket">
-      <span class="status">${o.reported ? 'Đã báo chuyển khoản' : 'Chờ xác nhận'}</span>
-      <h1 tabindex="-1">Đã tạo đơn đặt bay</h1>
+      <span class="status">${reported ? 'Đã báo chuyển khoản' : 'Chờ xác nhận'}</span>
+      <h1 tabindex="-1">${reported ? 'Hẹn gặp bạn trên bầu trời' : 'Đã tạo đơn đặt bay'}</h1>
       <p class="code">${o.code}</p>
-      <ol class="stages">${stages.map((t, i) => `<li${i === now ? ' class="on" aria-current="step"' : ''}>${t}</li>`).join('')}</ol>
-      <p class="notice"><b>Còn một bước:</b> đơn mới được lưu trên máy bạn. Hãy gửi đơn qua Zalo hoặc email để Fly Vietnam nhận đơn, xác nhận và báo giờ bay${o.channel ? ' qua ' + o.channel : ''}.</p>
+      <ol class="stages">${stages.map((t, i) => `<li${i === now ? ' class="on" aria-current="step"' : i < now ? ' class="done"' : ''}>${t}</li>`).join('')}</ol>
+      ${reported ? reportedBox(o) : `<p class="notice"><b>Còn một bước:</b> đơn mới được lưu trên máy bạn. Hãy gửi đơn qua Zalo hoặc email để Fly Vietnam nhận đơn, xác nhận và báo giờ bay${o.channel ? ' qua ' + o.channel : ''}.</p>
       <div class="send">
         <button type="button" class="btn" data-act="zalo">Gửi đơn qua Zalo</button>
         <button type="button" class="btn line" data-act="mail">Gửi qua email</button>
       </div>
-      ${payBox(o)}
+      ${payBox(o)}`}
       <dl class="review">
         ${row('Gói', `${o.packName} × ${o.guests} khách`)}${row('Ngày bay', vnDate(o.date))}${o.session ? row('Buổi bay', o.session) : ''}${row('Giờ bay', 'Được báo sau')}
         ${o.lines.map(([t, v]) => row(t, money(v))).join('')}${row('Tổng cộng', money(o.total))}${row('Thanh toán', o.methodName)}
@@ -249,7 +291,7 @@
         <button type="button" class="btn line" data-act="ics">Thêm vào lịch</button>
         <button type="button" class="btn line" data-act="print">In phiếu</button>
         <button type="button" class="btn line" data-act="again">Đặt chuyến khác</button>
-      </div></div>`;
+      </div></div>${voucher(o)}`;
     $('#booking').hidden = true; $('#done').hidden = false;
     const img = $('#done .qr img');
     if (img) img.onerror = () => {
@@ -269,7 +311,7 @@
         copy(LANG !== 'vi' ? `I have transferred ${T.en(money(o.total))} for booking ${o.code} (${o.name}, ${phoneText(o)}). Receipt attached.`
           : `Tôi đã chuyển khoản ${money(o.total)} cho đơn ${o.code} (${o.name}, ${phoneText(o)}). Tôi gửi kèm ảnh biên lai.`, 'Đã sao chép tin nhắn. Dán vào Zalo và gửi kèm ảnh biên lai.');
         zalo();
-        ticket(o, false);
+        ticket(o);
       }
       if (act === 'qr') {
         try {
@@ -282,7 +324,6 @@
       if (act === 'print') print();
       if (act === 'again') location.href = 'dat-bay.html';
     };
-    if (!moveTo) return;
     scrollTo({top: 0, behavior: 'instant'});
     $('#done h1').focus({preventScroll: true});
   }
