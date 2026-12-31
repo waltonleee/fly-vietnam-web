@@ -21,8 +21,8 @@
 .fly{position:absolute;--dx:20px;--drop:36vh;--grow:.7;transform:translate3d(calc(var(--mx) * var(--dx)),calc(var(--p) * var(--drop) + var(--my) * var(--dx) * .6),0) scale(calc(1 + var(--p) * var(--grow)))}
 .fly img{width:100%;height:auto;transform-origin:50% 8%}
 .fly-pg{left:calc(50% - var(--u) * 44);top:max(12.5svh,98px);width:calc(var(--u) * 27);--dx:30px;--drop:46vh;--grow:.9}
-.fly-pm{left:calc(50% + var(--u) * 6);top:max(15svh,104px);width:calc(var(--u) * 22);--dx:22px;--drop:40vh}
-.fly-mid{left:calc(50% + var(--u) * 32);top:27svh;width:calc(var(--u) * 10);--dx:12px;--drop:28vh;--grow:.4}
+.fly-pm{left:calc(50% + var(--u) * 7);top:max(13svh,100px);width:calc(var(--u) * 20.5);--dx:22px;--drop:40vh}
+.fly-mid{left:calc(50% + var(--u) * 31);top:max(13svh,100px);width:calc(var(--u) * 8);--dx:12px;--drop:28vh;--grow:.4}
 .fly-far{left:calc(50% - var(--u) * 11);top:max(12.5svh,98px);width:calc(var(--u) * 10);--dx:6px;--drop:20vh;--grow:.25}
 
 .sky-foot{position:absolute;z-index:3;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));padding-inline:var(--pad)}
@@ -89,8 +89,8 @@
   .sky-title{bottom:262px}
   .sky-tools{bottom:auto;top:104px}
   .fly-pg{left:3vw;top:21svh;width:min(29vw,30svh)}
-  .fly-pm{left:56vw;top:23svh;width:min(24vw,26svh)}
-  .fly-mid{left:82vw;top:31svh;width:min(12vw,13svh)}
+  .fly-pm{left:55vw;top:max(20svh,150px);width:min(22vw,22.5svh)}
+  .fly-mid{left:83vw;top:max(21svh,156px);width:min(10vw,11svh)}
   .fly-far{left:37vw;top:20svh;width:min(12vw,13svh)}
 }
 /* laptop hẹp: thu khoảng cách cho tên gói không bị cắt, đưa nút xem lên trên cho khỏi đè chữ lớn */
@@ -100,8 +100,10 @@
   .quick select{padding-right:30px;background-position:right 9px center}
   .quick .q-go>span,.quick .q-go>span b{font-size:12px}
   .sky-tools{bottom:auto;top:104px}
-  .fly-pm{top:23svh}
+  .fly-pm{top:max(21svh,148px);width:calc(var(--u) * 19)}
+  .fly-mid{top:max(21svh,150px)}
 }
+@media (min-width:1021px) and (max-height:720px){.fly-pm{width:min(var(--u) * 19,27svh)}}
 @media (max-width:340px){.quick .q-go>span{font-size:11px}.quick .q-go>span b{font-size:12px}}
 @media (max-width:760px){
   .sky-title{font-size:min(17.4vw,12svh);bottom:calc(266px + env(safe-area-inset-bottom))}
@@ -118,23 +120,23 @@
   .sky-tools{bottom:auto;top:84px;left:var(--pad);justify-content:flex-end;flex-wrap:wrap;gap:8px}
   .sky-tools .watch{font-size:13px;padding:0 14px}
   .fly-pg{left:1vw;top:19svh;width:min(54vw,28svh)}
-  .fly-pm{left:54vw;top:28svh;width:min(43vw,22svh)}
-  .fly-far{left:62vw;top:18.5svh;width:min(22vw,11svh)}
-  .fly-mid{display:none}
+  .fly-pm{left:53vw;top:27svh;width:min(40vw,20svh)}
+  .fly-mid{left:70vw;top:max(18.5svh,142px);width:min(19vw,9.5svh)}
+  .fly-far{display:none}
 }
 @media (max-height:560px) and (min-width:1021px){.sky-title{font-size:12svh;bottom:140px}.sky-tools{display:none}}
 /* điện thoại màn thấp: nhấc dù lên, chữ nhỏ lại để không đè nhau */
 @media (max-width:760px) and (max-height:700px){
   .fly-pg{top:138px;width:min(40vw,22svh)}
-  .fly-pm{top:164px;width:min(34vw,19svh)}
-  .fly-far{top:136px}
+  .fly-pm{top:172px;width:min(29vw,16svh)}
+  .fly-mid{top:138px;width:min(15vw,8svh)}
   .sky-title{font-size:min(15vw,9.4svh);bottom:calc(262px + env(safe-area-inset-bottom))}
 }
 
 /* điện thoại xoay ngang: cánh dù né hàng nút ở trên */
 @media (max-height:500px) and (orientation:landscape){
   .fly-pg{top:104px}
-  .fly-pm{left:68vw;top:162px;width:15vw}
+  .fly-pm{left:68vw;top:160px;width:13vw}
   .fly-mid{display:none}
   .fly-far{top:100px}
 }
