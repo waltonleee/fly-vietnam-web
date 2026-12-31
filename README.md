@@ -17,7 +17,7 @@ Rồi mở http://localhost:4180
 - `index.html` và các trang `.html`: nội dung từng trang
 - `css/`, `js/`: giao diện và chức năng (giá, gói bay, liên hệ nằm trong `js/data.js`)
 - `media/`: logo, ảnh, video
-- `option-chu.html`: phần chữ chuyển động, mở từ nút "Trải nghiệm" ở trang chủ
+- `quy-trinh-bay.html`: quy trình một chuyến bay, mở từ nút "Trải nghiệm" ở trang chủ
 
 ## Bản quyền
 

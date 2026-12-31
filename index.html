@@ -49,7 +49,7 @@
   </div>
 </section>
 
-<dialog class="exp" id="exp" aria-label="Trải nghiệm cất cánh"></dialog>
+<dialog class="exp" id="exp" aria-label="Quy trình một chuyến bay"></dialog>
 
 <section class="sec">
   <div class="wrap">
@@ -218,7 +218,7 @@ reveal(); counters();
 /* phần chữ chuyển động mở đè lên trang chủ; đóng lại thì khách vẫn ở chỗ cũ */
 const exp = $('#exp');
 $('[data-exp]').addEventListener('click', () => {
-  exp.innerHTML = '<iframe src="option-chu.html?xem" title="Trải nghiệm cất cánh" allow="autoplay"></iframe>';
+  exp.innerHTML = '<iframe src="quy-trinh-bay.html?xem" title="Quy trình một chuyến bay"></iframe>';
   document.documentElement.style.overflow = 'hidden';
   exp.showModal();
   history.pushState({exp: true}, '');              // nút Back của điện thoại chỉ đóng phần này

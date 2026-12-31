@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quy trình một chuyến bay · Fly Vietnam</title>
+<meta name="theme-color" content="#2A3444">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="media/brand/icon.png">
+<link rel="apple-touch-icon" href="media/brand/icon-apple.png">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/flow.css">
+<script>/* ?xem: đang mở đè trên trang chủ, bỏ đầu trang và chân trang */
+if (new URLSearchParams(location.search).has('xem')) document.documentElement.classList.add('xem')</script>
+</head>
+<body>
+<header data-header></header>
+<main id="main">
+
+<section class="flow" id="flow" aria-labelledby="flowTitle">
+  <div class="wrap">
+    <div class="flow-head">
+      <h2 id="flowTitle">Quy trình một chuyến bay</h2>
+      <div class="flow-tabs" role="group" aria-label="Loại hình">
+        <button type="button" data-kind="pg" aria-pressed="true">Dù lượn</button>
+        <button type="button" data-kind="pm" aria-pressed="false">Paramotor</button>
+      </div>
+    </div>
+
+    <div class="flow-main">
+      <div class="flow-map" aria-hidden="true">
+        <svg></svg>
+        <div class="flow-labels"></div>
+      </div>
+      <div class="flow-side">
+        <div class="flow-photo" aria-hidden="true"></div>
+        <div class="flow-text">
+          <h3></h3>
+          <p></p>
+          <ul></ul>
+          <a class="btn small" href="dat-bay.html" hidden>Đặt bay</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-rail">
+      <button type="button" class="flow-play" aria-label="Tạm dừng"></button>
+      <ol></ol>
+    </div>
+  </div>
+</section>
+<button type="button" class="flow-close" id="flowClose" aria-label="Đóng" hidden>✕</button>
+
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script src="js/flow.js"></script>
+</body>
+</html>
