@@ -16,6 +16,20 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
   /* đầu trang theo layout PDF: logo, chọn điểm bay, Menu, ngôn ngữ, gạch mảnh */
   const c = FVN.company;
   const flag = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#DA251D" d="M0 0h30v20H0z"/><path fill="#FF0" d="m15 4 1.35 4.15h4.36l-3.53 2.57 1.35 4.15L15 12.3l-3.53 2.57 1.35-4.15-3.53-2.57h4.36z"/></svg>';
+  const svg = body => `<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${body}</svg>`;
+  const star = (x, y, r) => `<path fill="#FF0" transform="translate(${x} ${y}) scale(${r})" d="M0-1 .22-.31H.95L.36.12.59.81 0 .38-.59.81-.36.12-.95-.31H-.22Z"/>`;
+  /* mã hiện trên nút, tên viết bằng chính tiếng đó, cờ */
+  const LANG_MENU = {
+    vi: ['VI', 'Tiếng Việt', flag],
+    en: ['EN', 'English', svg('<path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#FFF" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#C8102E" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#FFF" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/>')],
+    ru: ['RU', 'Русский', svg('<path fill="#FFF" d="M0 0h30v20H0z"/><path fill="#0039A6" d="M0 6.67h30v6.66H0z"/><path fill="#D52B1E" d="M0 13.33h30V20H0z"/>')],
+    ko: ['KR', '한국어', svg('<path fill="#FFF" d="M0 0h30v20H0z"/><g transform="rotate(33.7 15 10)"><path fill="#CD2E3A" d="M10 10a5 5 0 0 1 10 0z"/><path fill="#0047A0" d="M10 10a5 5 0 0 0 10 0z"/><circle cx="12.5" cy="10" r="2.5" fill="#CD2E3A"/><circle cx="17.5" cy="10" r="2.5" fill="#0047A0"/></g><path stroke="#000" stroke-width=".9" d="m4 6.4 3-4.5M5.3 7.3l3-4.5M6.6 8.2l3-4.5M20.4 3.7l3 4.5M21.7 2.8l3 4.5M23 1.9l3 4.5M4 13.6l3 4.5M5.3 12.7l3 4.5M6.6 11.8l3 4.5M20.4 16.3l3-4.5M21.7 17.2l3-4.5M23 18.1l3-4.5"/>')],
+    zh: ['CN', '简体中文', svg(`<path fill="#DE2910" d="M0 0h30v20H0z"/>${star(5, 5, 3)}${star(10, 2, 1)}${star(12, 4, 1)}${star(12, 7, 1)}${star(10, 9, 1)}`)],
+  };
+  const langs = LANGS.map(k => `<button type="button" data-lang="${k}"${k === LANG ? ' aria-current="true"' : ''}>${LANG_MENU[k][1]}</button>`);
+  /* trong menu (màn nhỏ) năm thứ tiếng nằm một hàng nên dùng tên ngắn */
+  const short = {vi: 'Việt', en: 'EN', ru: 'Рус', ko: '한글', zh: '中文'};
+  const menuLangs = LANGS.map(k => `<button type="button" data-lang="${k}" aria-label="${LANG_MENU[k][1]}"${k === LANG ? ' aria-current="true"' : ''}>${short[k]}</button>`);
   const place = `<div class="place" role="group" aria-label="Điểm bay"><button type="button" aria-pressed="true">Nha Trang</button><button type="button" aria-pressed="false" data-soon="Phú Quốc sắp mở. Hỏi lịch qua hotline ${c.phone}.">Phú Quốc</button></div>`;
   head.innerHTML = `<a class="skip" href="#main">Tới nội dung</a>
     <div class="head-bar">
@@ -26,12 +40,13 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
       <a class="head-book" href="dat-bay.html">Đặt bay</a>
       <div class="drop"><button type="button" class="head-menu" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true"><i></i><i></i><i></i></span></button>
         <div class="menu" id="menu" hidden>
+          <div class="menu-lang" translate="no">${menuLangs.join('')}</div>
           <nav aria-label="Trang">${[['index.html', 'Trang chủ'], ...nav, ['dat-bay.html', 'Đặt bay']].map(([h, t]) =>
             link(h, t) + (h === 'dich-vu.html' ? FVN.services.map(s => link(s.file, s.title.join(' '), 'sub')).join('') : '')).join('')}</nav>
           <div class="menu-foot">${place}<p>Hotline <a href="tel:${c.phoneRaw}">${c.phone}</a> · <a href="https://zalo.me/${c.phoneRaw}" target="_blank" rel="noopener">Zalo ${arrow}</a></p></div>
         </div></div>
-      <div class="lang"><button type="button" class="head-lang" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt">VI ${flag}</button>
-        <ul hidden><li><button type="button" aria-current="true">Tiếng Việt</button></li><li><button type="button" data-soon="Bản tiếng Anh đang được chuẩn bị.">English</button></li></ul></div>
+      <div class="lang"><button type="button" class="head-lang" aria-expanded="false" aria-label="Ngôn ngữ: Tiếng Việt">${LANG_MENU[LANG][0]} ${LANG_MENU[LANG][2]}</button>
+        <ul hidden translate="no">${langs.map(b => `<li>${b}</li>`).join('')}</ul></div>
     </div>`;
 
   /* menu sổ xuống ngay dưới nút: đóng khi bấm ra ngoài, nhấn Esc hoặc rời khỏi bằng phím Tab */
@@ -52,6 +67,17 @@ const arrow = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="
   lang.addEventListener('click', () => showLang(list.hidden));
   addEventListener('keydown', e => { if (e.key === 'Escape') showLang(false); });
   addEventListener('click', e => { if (!e.target.closest('.lang')) showLang(false); });
+
+  /* đổi tiếng: nhớ lựa chọn rồi tải lại trang */
+  head.addEventListener('click', e => {
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    if (b.dataset.lang === LANG) return showLang(false);
+    try { localStorage.setItem('fvn-lang', b.dataset.lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', b.dataset.lang);
+    location.replace(url);
+  });
 
   /* mục chưa có nội dung thật thì báo rõ, không giả vờ chuyển */
   const note = document.createElement('div');

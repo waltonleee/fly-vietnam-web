@@ -23,23 +23,25 @@ const FVN = {
   /* Giá theo "2-1 Sale kit mới" (bản xuất tháng 9/2026) */
   packages: [
     { id: 'paragliding', name: 'Paragliding Tour', sub: 'Dù lượn không động cơ', kind: 'pg', price: 2290000,
-      duration: '10–15 phút', hours: '9:00–15:00', maxKg: 120,
+      duration: '10–15 phút', hours: '9:00–15:00', maxKg: 100,
       photo: 'hon-en-ba-canh', route: ['Đỉnh Hòn Én', 'Toàn cảnh Hòn Én', 'Hồ Đắc Lộc'],
       lead: 'Chạy đà từ sườn núi Hòn Én rồi lượn bằng gió, không tiếng động cơ.',
       extra: ['Xe trung chuyển đến điểm cất cánh', 'Xe địa hình Land Cruiser 80 khám phá cung đèo dốc 6 km, khoảng 30 phút', 'Phi công thực hiện động tác nhào lộn theo yêu cầu'] },
     { id: 'advance', name: 'Advance Paramotor', sub: 'Dù lượn có động cơ', kind: 'pm', price: 2290000,
-      duration: '10–15 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 80,
+      duration: '10–15 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 100,
       photo: 'dong-lua', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Cầu gỗ Phú Kiểng', 'Toàn cảnh Nha Trang'],
       lead: 'Cất cánh từ đồng lúa Vĩnh Phương, bay dọc sông Cái nhìn về thành phố.', extra: [] },
     { id: 'premium', name: 'Premium Paramotor', sub: 'Dù lượn có động cơ', kind: 'pm', price: 2790000,
-      duration: '20–25 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 80,
+      duration: '20–25 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 100,
       photo: 'vinh-nha-trang', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Tháp Bà', 'Hòn Chồng', 'Biển Trần Phú'],
       lead: 'Đường bay dài hơn, ra tận vịnh Nha Trang và dọc đường Trần Phú.', extra: [] },
     { id: 'night', name: 'Paramotor Night', sub: 'Bay đêm có động cơ', kind: 'pm', price: 4990000,
-      duration: '20–25 phút', hours: '18:00–20:00', sessions: ['Tối'], maxKg: 80,
+      duration: '20–25 phút', hours: '18:00–20:00', sessions: ['Tối'], maxKg: 100,
       photo: 'bay-dem', route: ['Toàn cảnh Nha Trang', 'Biển Trần Phú', 'Tháp Trầm Hương'],
       lead: 'Bay khi thành phố đã lên đèn, ngắm bờ biển Trần Phú từ trên cao.', extra: [] }
   ],
+  /* nơi khách tự đến, khi không dùng xe đón: theo loại dù */
+  sites: { pg: 'Đắc Lộc, Nha Trang', pm: 'Đồng Vĩnh Phương, Nha Trang' },
   includes: [
     'Xe đón, trả khách từ trung tâm Nha Trang',
     'Phi công giàu kinh nghiệm, đủ chứng chỉ bay theo quy định',
@@ -60,7 +62,7 @@ const FVN = {
     { id: 'du-luon', file: 'du-luon.html', name: 'Dù lượn không động cơ', title: ['Dù lượn', 'Hòn Én'],
       line: 'Chạy đà từ sườn núi rồi lượn bằng gió, không tiếng động cơ.', hero: 'du-luon-nui', card: 'du-luon-canh-cam',
       intro: 'Cánh dù làm bằng vải chuyên dụng, mang hình dạng cánh máy bay để tạo lực nâng. Bạn ngồi trong đai nối với cánh dù, bay đôi cùng phi công và cất cánh bằng cách chạy đà.',
-      facts: [['Thời gian bay', '10–15 phút'], ['Giờ hoạt động', '9:00–15:00'], ['Cân nặng', '20–120 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
+      facts: [['Thời gian bay', '10–15 phút'], ['Giờ hoạt động', '9:00–15:00'], ['Cân nặng', '20–100 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
       packs: ['paragliding'], film: 'du-luon-hon-en',
       steps: [
         ['Đón tại trung tâm', 'Xe đón bạn từ trung tâm thành phố Nha Trang.'],
@@ -77,7 +79,7 @@ const FVN = {
     { id: 'paramotor', file: 'paramotor.html', name: 'Dù lượn có động cơ', title: ['Paramotor', 'Nha Trang'],
       line: 'Cất cánh từ đồng lúa Vĩnh Phương, bay ra tận vịnh.', hero: 'paramotor-bien', card: 'paramotor-pho',
       intro: 'Một động cơ nhỏ gắn sau lưng phi công tạo lực đẩy, không cần leo núi và đường bay linh hoạt hơn. Có ba gói để chọn, gồm cả bay đêm.',
-      facts: [['Thời gian bay', '10–25 phút'], ['Giờ hoạt động', '6:00–8:00, 16:00–18:00, đêm 18:00–20:00'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
+      facts: [['Thời gian bay', '10–25 phút'], ['Giờ hoạt động', '6:00–8:00, 16:00–18:00, đêm 18:00–20:00'], ['Cân nặng', '20–100 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
       packs: ['advance', 'premium', 'night'], film: 'paramotor-nha-trang',
       steps: [
         ['Đón tại trung tâm', 'Xe đón bạn từ trung tâm thành phố Nha Trang.'],
@@ -95,7 +97,7 @@ const FVN = {
     { id: 'hike', file: 'hike-and-fly.html', name: 'Hike & Fly', title: ['Hike & Fly'],
       line: '3 tiếng leo núi, rồi bay dù lượn từ Hòn Én.', hero: 'hike-dinh-nui', card: 'hike-dinh-nui',
       intro: 'Trekking cung đường rừng nguyên sơ của Hòn Én rồi thả mình giữa trời xanh bằng dù lượn. Hành trình dành cho người thích khám phá.',
-      facts: [['Leo núi', '3 tiếng'], ['Thời gian bay', '10–15 phút'], ['Cân nặng', '20–120 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
+      facts: [['Leo núi', '3 tiếng'], ['Thời gian bay', '10–15 phút'], ['Cân nặng', '20–100 kg'], ['Điểm bay', 'Hòn Én, Đắc Lộc']],
       steps: [
         ['Trekking Hòn Én', '3 tiếng đi bộ trên cung đường rừng, dừng ngắm thung lũng dọc đường.'],
         ['Kiểm tra an toàn', 'Đến bãi cất cánh, phi công kiểm tra thiết bị và hướng dẫn bạn.'],
@@ -108,7 +110,7 @@ const FVN = {
     { id: 'ride', file: 'heritage-ride.html', name: 'Heritage Ride', title: ['Heritage Ride'],
       line: '3 tiếng đạp xe qua đồng lúa Vĩnh Phương, rồi bay paramotor.', hero: 'ride-dong-lua', card: 'ride-dap-xe',
       intro: 'Băng qua những cánh đồng vàng, gặp nét đẹp truyền thống địa phương trên một hành trình di sản, rồi nhìn lại tất cả từ trên cao.',
-      facts: [['Đạp xe', '3 tiếng'], ['Thời gian bay', '20–25 phút'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
+      facts: [['Đạp xe', '3 tiếng'], ['Thời gian bay', '20–25 phút'], ['Cân nặng', '20–100 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
       route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Tháp Bà', 'Hòn Chồng', 'Biển Trần Phú'],
       steps: [
         ['Đạp xe đồng quê', '3 tiếng qua đồng lúa và đường làng Vĩnh Phương.'],
@@ -237,7 +239,7 @@ const FVN = {
 
   faq: [
     ['Trẻ em có bay được không?', 'Có, khi có sự đồng ý, giám sát của người lớn. Từ 20 kg bé bay riêng với phi công, dưới 20 kg chỉ bay chung với bố hoặc mẹ, tuỳ thời tiết.'],
-    ['Cân nặng tối đa là bao nhiêu?', 'Người lớn tối đa 80 kg với paramotor và 120 kg với dù lượn không động cơ.'],
+    ['Cân nặng tối đa là bao nhiêu?', 'Người lớn tối đa 100 kg, cả paramotor và dù lượn không động cơ.'],
     ['Ai không được tham gia bay?', 'Người có bệnh tim mạch, huyết áp hoặc hen suyễn, phụ nữ mang thai, người đã uống rượu bia hoặc dùng chất kích thích. Đây là môn thể thao mạo hiểm, có thể nguy hiểm cho sức khoẻ của bạn.'],
     ['Tôi có thể bay một mình không?', 'Không. Mỗi chuyến đều có phi công chuyên nghiệp đi cùng.'],
     ['Hai khách có bay chung được không?', 'Chỉ áp dụng cho bé dưới 20 kg bay cùng bố hoặc mẹ bằng dù lượn không động cơ, khi tổng cân nặng dưới 80 kg và tuỳ điều kiện thời tiết.'],

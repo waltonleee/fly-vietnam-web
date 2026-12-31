@@ -60,7 +60,7 @@
     $$('.q-step button', form).forEach(b => b.disabled = +b.dataset.d < 0 ? guests <= 1 : guests >= 10);
     $('.q-total', form).textContent = money(pack().price * guests);
     const all = FVN.sessions(pack());
-    buoi.innerHTML = all.map(v => `<option>${v}</option>`).join('');
+    buoi.innerHTML = all.map(v => `<option value="${v}">${v}</option>`).join('');
     buoi.value = all.includes(session) ? session : all[0];
     showHours();
   }

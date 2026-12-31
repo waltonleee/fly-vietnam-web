@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="media/brand/icon-apple.png">
 <link rel="stylesheet" href="css/site.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="js/i18n.js"></script>
 </head>
 <body>
 <header data-header></header>
@@ -54,7 +55,8 @@ $('#info').innerHTML = [
 
 const dv = new URLSearchParams(location.search).get('dv');
 if (dv) {
-  $('#ask').elements.msg.value = `Tôi muốn hỏi lịch và giá ${dv.slice(0, 60)}. Ngày dự kiến: … Số người: …`;
+  $('#ask').elements.msg.value = LANG !== 'vi' ? `I would like to ask about dates and price for ${T.en(dv.slice(0, 60))}. Preferred date: … Guests: …`
+    : `Tôi muốn hỏi lịch và giá ${dv.slice(0, 60)}. Ngày dự kiến: … Số người: …`;
   $('#ask').scrollIntoView({behavior: 'instant', block: 'center'});
 }
 
@@ -64,9 +66,9 @@ $('#ask').addEventListener('submit', async e => {
   $('#err').textContent = !name ? 'Bạn cho chúng tôi biết tên nhé.' : !msg ? 'Bạn chưa viết nội dung.' : '';
   if (!name) return f.elements.name.focus();
   if (!msg) return f.elements.msg.focus();
-  const text = `Chào Fly Vietnam, tôi là ${name}.\n${msg}`;
+  const text = `${LANG !== 'vi' ? `Hello Fly Vietnam, I am ${name}.` : `Chào Fly Vietnam, tôi là ${name}.`}\n${msg}`;
   if (e.submitter?.value === 'mail') {
-    location.href = `mailto:${c.email}?subject=${encodeURIComponent('Hỏi lịch bay - ' + name)}&body=${encodeURIComponent(text)}`;
+    location.href = `mailto:${c.email}?subject=${encodeURIComponent((LANG !== 'vi' ? 'Flight enquiry - ' : 'Hỏi lịch bay - ') + name)}&body=${encodeURIComponent(text)}`;
     return;
   }
   window.open(`https://zalo.me/${c.phoneRaw}`, '_blank', 'noopener');

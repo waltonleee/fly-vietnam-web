@@ -10,7 +10,8 @@
   const vnDate = s => s ? s.split('-').reverse().join('/') : '';
   const pack = () => FVN.packages.find(p => p.id === state.pack);
   const phoneText = s => s.dial && s.dial !== '+84' ? `${s.dial} ${s.phone}` : s.phone;
-  const pickupText = s => s.transport === 'self' ? 'Tự đến điểm bay' : s.pickup || (s.transport ? 'Đón tại khách sạn, báo tên khách sạn sau' : 'Báo sau');
+  const siteOf = s => FVN.sites[FVN.packages.find(p => p.id === s.pack).kind];
+  const pickupText = s => s.transport === 'self' ? `Tự đến điểm bay · ${siteOf(s)}` : s.pickup || (s.transport ? 'Đón tại khách sạn, báo tên khách sạn sau' : 'Báo sau');
 
   const fresh = () => ({pack: 'paragliding', date: '', session: 'Sáng', guests: 1, addons: {}, name: '', dial: '+84', phone: '', channel: 'Zalo', transport: 'hotel', pickup: '', note: '', weights: [], agree: false, method: 'bank'});
   const state = Object.assign(fresh(), store.get('fvn-draft', sessionStorage) || {});
@@ -85,6 +86,7 @@
     $('#payHint').textContent = methods.find(m => m.id === state.method)?.hint || '';
     $('#guests').textContent = state.guests;
     $('#pickupField').hidden = state.transport !== 'hotel';
+    $('#selfPlace').textContent = siteOf(state);
     $$('[data-out]').forEach(o => o.textContent = state.addons[o.dataset.out] || 0);
     $$('[data-qty]').forEach(b => {
       const d = +b.dataset.d, id = b.dataset.qty;
@@ -111,7 +113,7 @@
         const w = +state.weights[i];
         if (!w) bad['w' + i] = 'Nhập cân nặng.';
         else if (w < 20) bad['w' + i] = 'Cần từ 20 kg trở lên.';
-        else if (w > p.maxKg) bad['w' + i] = `${p.name} nhận tối đa ${p.maxKg} kg.` + (p.kind === 'pm' && w <= 120 ? ' Bạn có thể chọn Paragliding (tối đa 120 kg).' : '');
+        else if (w > p.maxKg) bad['w' + i] = `${p.name} nhận tối đa ${p.maxKg} kg.`;
       }
       if (!state.agree) bad.agree = 'Bạn xác nhận mục này để được bay.';
     }
@@ -157,7 +159,15 @@
     const abc = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', r = crypto.getRandomValues(new Uint8Array(4));
     return 'FVN-' + iso(new Date()).slice(2).replace(/-/g, '') + '-' + [...r].map(x => abc[x % abc.length]).join('');
   }
-  const orderText = o => [
+  /* khách xem tiếng nào khác tiếng Việt thì tin gửi đi viết tiếng Anh, để nhân viên đọc được */
+  const orderEn = o => [
+    `FLIGHT BOOKING ${o.code}`, `${o.packName} × ${o.guests} ${o.guests === 1 ? 'guest' : 'guests'}`,
+    [`Date ${T.en(vnDate(o.date))}`, T.en(atSession(o.session)), 'Fly Vietnam to confirm the exact time'].filter(Boolean).join(', '),
+    ...o.lines.map(([t, v]) => `- ${T.en(t)}: ${T.en(money(v))}`), `Total: ${T.en(money(o.total))}`, `Payment: ${T.en(o.methodName)}`,
+    `Booked by: ${o.name}, ${phoneText(o)}`, o.channel ? `Please reply on ${o.channel}` : '', `Pick-up: ${T.en(pickupText(o))}`,
+    `Weight: ${o.weights.join(', ')} kg`, o.note ? 'Notes: ' + o.note : ''
+  ].filter(Boolean).join('\n');
+  const orderText = o => LANG !== 'vi' ? orderEn(o) : [
     `ĐƠN ĐẶT BAY ${o.code}`, `${o.packName} × ${o.guests} khách`, [`Ngày ${vnDate(o.date)}`, atSession(o.session), 'giờ chính xác nhờ Fly Vietnam báo sau'].filter(Boolean).join(', '),
     ...o.lines.map(([t, v]) => `- ${t}: ${money(v)}`), `Tổng: ${money(o.total)}`, `Thanh toán: ${o.methodName}`,
     `Người đặt: ${o.name}, ${phoneText(o)}`, o.channel ? `Nhắn lại cho tôi qua ${o.channel}` : '', `Đón khách: ${pickupText(o)}`,
@@ -176,9 +186,9 @@
     const clean = s => String(s).replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fly Vietnam//Dat bay//VI', 'BEGIN:VEVENT',
       `UID:${o.code}@flyvietnam`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
-      `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${iso(next).replace(/-/g, '')}`, `SUMMARY:${clean('Bay cùng Fly Vietnam: ' + o.packName)}`,
-      `DESCRIPTION:${clean(['Mã đơn ' + o.code + ' (chờ xác nhận)', atSession(o.session), 'Hotline ' + company.phone].filter(Boolean).join('. '))}`,
-      `LOCATION:${clean(company.address)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${iso(next).replace(/-/g, '')}`, `SUMMARY:${clean(`${T('Bay cùng Fly Vietnam')}: ${o.packName}`)}`,
+      `DESCRIPTION:${clean([`${T('Mã đơn')} ${o.code} (${T('chờ xác nhận')})`, T(atSession(o.session)), 'Hotline ' + company.phone].filter(Boolean).join('. '))}`,
+      `LOCATION:${clean(T(FVN.packages.find(p => p.id === o.pack).kind === 'pm' ? FVN.sites.pm : company.address))}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     download(new Blob([ics], {type: 'text/calendar'}), o.code + '.ics');
   }
 
@@ -207,7 +217,7 @@
         <div class="qr">${ready ? `<img alt="Mã QR chuyển khoản ${money(o.total)}, nội dung ${o.code}" src="${esc(url)}">` : '<span>Mã QR mẫu<br>Chưa khai báo tài khoản nhận tiền, nên chưa chuyển khoản được.</span>'}</div>
         <dl class="review">
           ${row('Ngân hàng', ready ? b.name : missing)}${row('Số tài khoản', ready ? b.account : missing, ready && b.account)}${row('Chủ tài khoản', ready ? b.holder : missing)}
-          ${row('Số tiền', money(o.total), String(o.total))}${row('Nội dung', o.code, o.code)}
+          ${row('Số tiền', money(o.total), String(o.total))}${row('Nội dung chuyển khoản', o.code, o.code)}
         </dl>
       </div>
       <div class="send">
@@ -251,12 +261,13 @@
       if (c) return copy(c.dataset.copy, 'Đã sao chép');
       const button = e.target.closest('[data-act]'), act = button?.dataset.act;
       if (act === 'zalo') { copy(orderText(o), 'Đã sao chép đơn. Dán vào khung chat Zalo rồi gửi.'); zalo(); }
-      if (act === 'mail') location.href = `mailto:${company.email}?subject=${encodeURIComponent('Đặt bay ' + o.code)}&body=${encodeURIComponent(orderText(o))}`;
+      if (act === 'mail') location.href = `mailto:${company.email}?subject=${encodeURIComponent((LANG !== 'vi' ? 'Flight booking ' : 'Đặt bay ') + o.code)}&body=${encodeURIComponent(orderText(o))}`;
       if (act === 'paid') {
         o.reported = Date.now();
         store.set('fvn-orders', (store.get('fvn-orders') || []).map(x => x.code === o.code ? o : x));
         /* sao chép trước khi mở tab Zalo, lúc trang còn đang được chọn */
-        copy(`Tôi đã chuyển khoản ${money(o.total)} cho đơn ${o.code} (${o.name}, ${phoneText(o)}). Tôi gửi kèm ảnh biên lai.`, 'Đã sao chép tin nhắn. Dán vào Zalo và gửi kèm ảnh biên lai.');
+        copy(LANG !== 'vi' ? `I have transferred ${T.en(money(o.total))} for booking ${o.code} (${o.name}, ${phoneText(o)}). Receipt attached.`
+          : `Tôi đã chuyển khoản ${money(o.total)} cho đơn ${o.code} (${o.name}, ${phoneText(o)}). Tôi gửi kèm ảnh biên lai.`, 'Đã sao chép tin nhắn. Dán vào Zalo và gửi kèm ảnh biên lai.');
         zalo();
         ticket(o, false);
       }
