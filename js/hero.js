@@ -59,11 +59,12 @@
     out.textContent = guests;
     $$('.q-step button', form).forEach(b => b.disabled = +b.dataset.d < 0 ? guests <= 1 : guests >= 10);
     $('.q-total', form).textContent = money(pack().price * guests);
-    form.elements.hours.value = pack().hours;
     const all = FVN.sessions(pack());
     buoi.innerHTML = all.map(v => `<option>${v}</option>`).join('');
     buoi.value = all.includes(session) ? session : all[0];
+    showHours();
   }
+  function showHours() { form.elements.hours.value = pack().slots?.[buoi.value] || pack().hours; }
   function mark(bad) {
     const label = $('[data-label="date"]', form);
     label.textContent = bad ? 'Chọn ngày bay' : 'Ngày bay';
@@ -74,7 +75,7 @@
 
   sync();
   pick.addEventListener('change', sync);
-  buoi.addEventListener('change', () => { session = buoi.value; });
+  buoi.addEventListener('change', () => { session = buoi.value; showHours(); });
   date.addEventListener('input', () => mark(false));
   $('.q-step', form).addEventListener('click', e => {
     const b = e.target.closest('[data-d]');

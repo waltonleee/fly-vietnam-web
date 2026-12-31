@@ -43,7 +43,7 @@
           ${packs.length === 1 ? `<div class="svc-price" data-reveal><p class="price">${money(packs[0].price)}<small>/khách</small></p><a class="btn" href="dat-bay.html?goi=${packs[0].id}">Đặt bay</a></div>`
             : !packs.length && s.facts ? `<div class="svc-price" data-reveal><p>Giá tuỳ ngày và số khách.</p><a class="btn" href="${ask}">Hỏi lịch và giá</a></div>` : ''}
         </div>
-        ${s.facts ? `<dl class="facts" data-reveal>${s.facts.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+        ${s.facts ? `<dl class="facts" data-reveal>${s.facts.map(([t, v]) => `<div><dt>${t}</dt><dd>${v.replace(/\d+:\d\d–\d+:\d\d/g, '<span style="white-space:nowrap">$&</span>')}</dd></div>`).join('')}</dl>` : ''}
         ${route ? `<ul class="route" aria-label="Cung đường bay">${route.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
       </div></section>`;
 
@@ -61,7 +61,7 @@
 
     html += `<section class="sec"><div class="wrap svc-two">
       <div data-reveal><h2>Đã gồm trong chuyến</h2><ul class="ticks">${includes.map(x => `<li>${x}</li>`).join('')}</ul></div>
-      <div data-reveal><h2>Cần biết trước</h2><ul class="ticks">${['Mang giày thể thao, không đi dép.', 'Người có bệnh tim mạch hoặc huyết áp không tham gia.', 'Trẻ em từ 20 kg, có người lớn đồng ý và giám sát.', 'Giờ chính xác được báo sau, tuỳ thời tiết và gió.', ...s.notes].map(x => `<li>${x}</li>`).join('')}</ul>
+      <div data-reveal><h2>Cần biết trước</h2><ul class="ticks">${['Mang giày thể thao, không đi dép.', 'Không nhận người có bệnh tim mạch, huyết áp hoặc hen suyễn, và phụ nữ mang thai.', 'Không nhận người đã uống rượu bia hoặc dùng chất kích thích.', s.child || 'Trẻ em từ 20 kg, có người lớn đồng ý và giám sát.', 'Giờ chính xác được báo sau, tuỳ thời tiết và gió.', ...s.notes].map(x => `<li>${x}</li>`).join('')}</ul>
         <a class="more" href="an-toan.html">Quy trình an toàn ${arrow}</a></div></div></section>`;
 
     html += `<section class="sec svc-photos"><div class="wrap">${head('Hình ảnh')}${grid(s.photos, 'photos')}</div></section>`;

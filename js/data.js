@@ -28,11 +28,11 @@ const FVN = {
       lead: 'Chạy đà từ sườn núi Hòn Én rồi lượn bằng gió, không tiếng động cơ.',
       extra: ['Xe trung chuyển đến điểm cất cánh', 'Xe địa hình Land Cruiser 80 khám phá cung đèo dốc 6 km, khoảng 30 phút', 'Phi công thực hiện động tác nhào lộn theo yêu cầu'] },
     { id: 'advance', name: 'Advance Paramotor', sub: 'Dù lượn có động cơ', kind: 'pm', price: 2290000,
-      duration: '10–15 phút', hours: '5:00–17:00', maxKg: 80,
+      duration: '10–15 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 80,
       photo: 'dong-lua', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Cầu gỗ Phú Kiểng', 'Toàn cảnh Nha Trang'],
       lead: 'Cất cánh từ đồng lúa Vĩnh Phương, bay dọc sông Cái nhìn về thành phố.', extra: [] },
     { id: 'premium', name: 'Premium Paramotor', sub: 'Dù lượn có động cơ', kind: 'pm', price: 2790000,
-      duration: '20–25 phút', hours: '5:00–17:00', maxKg: 80,
+      duration: '20–25 phút', hours: '6:00–8:00, 16:00–18:00', slots: { 'Sáng': '6:00–8:00', 'Chiều': '16:00–18:00' }, maxKg: 80,
       photo: 'vinh-nha-trang', route: ['Đồng lúa Vĩnh Phương', 'Sông Cái', 'Tháp Bà', 'Hòn Chồng', 'Biển Trần Phú'],
       lead: 'Đường bay dài hơn, ra tận vịnh Nha Trang và dọc đường Trần Phú.', extra: [] },
     { id: 'night', name: 'Paramotor Night', sub: 'Bay đêm có động cơ', kind: 'pm', price: 4990000,
@@ -68,15 +68,16 @@ const FVN = {
         ['Kiểm tra an toàn', 'Phi công xem gió, trải dù, kiểm tra đai, mũ và hướng dẫn hiệu lệnh.'],
         ['Chạy đà, cất cánh', 'Bạn chạy vài bước cùng phi công, cánh dù nâng cả hai lên khỏi sườn núi.'],
         ['Lượn và ghi hình', 'GoPro quay suốt chuyến. Thích cảm giác mạnh thì yêu cầu phi công nhào lộn.'],
-        ['Hạ cánh', 'Đáp ngay tại điểm bay, nghỉ với nước, trái cây và nhận chứng chỉ.']
+        ['Hạ cánh', 'Bay xuống bãi hạ cánh, nghỉ với nước, trái cây và nhận chứng chỉ.']
       ],
-      notes: ['Hai khách bay chung được khi tổng cân nặng dưới 80 kg và thời tiết thuận lợi.'],
+      child: 'Trẻ em cần người lớn đồng ý và giám sát; từ 20 kg bay riêng với phi công.',
+      notes: ['Bé dưới 20 kg chỉ bay chung chuyến với bố hoặc mẹ (tổng cân nặng dưới 80 kg), tuỳ điều kiện thời tiết.'],
       photos: [['du-luon-nui', 'Dù lượn bay đôi dọc sườn núi Hòn Én'], ['du-luon-canh-cam', 'Cánh dù cam trên dãy núi'], ['du-luon-bai-bay', 'Chuẩn bị tại bãi cất cánh'], ['hon-en-ba-canh', 'Ba cánh dù đỏ trên núi'], ['hon-en-ho', 'Bay đôi trên hồ Đắc Lộc'], ['hon-en-co', 'Bay đôi kèm cờ Việt Nam']] },
 
     { id: 'paramotor', file: 'paramotor.html', name: 'Dù lượn có động cơ', title: ['Paramotor', 'Nha Trang'],
       line: 'Cất cánh từ đồng lúa Vĩnh Phương, bay ra tận vịnh.', hero: 'paramotor-bien', card: 'paramotor-pho',
       intro: 'Một động cơ nhỏ gắn sau lưng phi công tạo lực đẩy, không cần leo núi và đường bay linh hoạt hơn. Có ba gói để chọn, gồm cả bay đêm.',
-      facts: [['Thời gian bay', '10–25 phút'], ['Giờ hoạt động', '5:00–17:00, đêm 18:00–20:00'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
+      facts: [['Thời gian bay', '10–25 phút'], ['Giờ hoạt động', '6:00–8:00, 16:00–18:00, đêm 18:00–20:00'], ['Cân nặng', '20–80 kg'], ['Điểm bay', 'Đồng Vĩnh Phương']],
       packs: ['advance', 'premium', 'night'], film: 'paramotor-nha-trang',
       steps: [
         ['Đón tại trung tâm', 'Xe đón bạn từ trung tâm thành phố Nha Trang.'],
@@ -135,7 +136,7 @@ const FVN = {
     story: [
       'Fly Vietnam Paragliding được sinh ra từ khát vọng biến giấc mơ chạm đến bầu trời thành hiện thực.',
       'Thành lập từ năm 2021, chúng tôi hoạt động trong lĩnh vực thể thao hàng không mạo hiểm – giải trí, mang đến những chuyến bay paragliding (dù lượn không động cơ) và paramotor (dù lượn có động cơ) an toàn, chuyên nghiệp và tràn đầy hứng khởi.',
-      'Từ những bãi bay đẹp nhất ở Nha Trang cho đến những đường chân trời rực rỡ ở Phú Quốc, chúng tôi không chỉ trao cho bạn cảm giác tự do giữa bầu trời, mà còn mở ra một góc nhìn hoàn toàn mới về vẻ đẹp hùng vĩ của thiên nhiên Việt Nam.'
+      'Từ những bãi bay đẹp nhất ở Nha Trang, và sắp tới là những đường chân trời rực rỡ ở Phú Quốc, chúng tôi không chỉ trao cho bạn cảm giác tự do giữa bầu trời, mà còn mở ra một góc nhìn hoàn toàn mới về vẻ đẹp hùng vĩ của thiên nhiên Việt Nam.'
     ],
     values: ['An toàn', 'Chất lượng', 'Sáng tạo', 'Bền vững'],
     how: [
@@ -235,11 +236,11 @@ const FVN = {
   },
 
   faq: [
-    ['Trẻ em có bay được không?', 'Có, khi nặng từ 20 kg trở lên và có sự đồng ý, giám sát của người lớn.'],
+    ['Trẻ em có bay được không?', 'Có, khi có sự đồng ý, giám sát của người lớn. Từ 20 kg bé bay riêng với phi công, dưới 20 kg chỉ bay chung với bố hoặc mẹ, tuỳ thời tiết.'],
     ['Cân nặng tối đa là bao nhiêu?', 'Người lớn tối đa 80 kg với paramotor và 120 kg với dù lượn không động cơ.'],
-    ['Tôi có bệnh tim mạch hoặc huyết áp, có tham gia được không?', 'Rất tiếc là không. Đây là môn thể thao mạo hiểm, có thể nguy hiểm cho sức khoẻ của bạn.'],
+    ['Ai không được tham gia bay?', 'Người có bệnh tim mạch, huyết áp hoặc hen suyễn, phụ nữ mang thai, người đã uống rượu bia hoặc dùng chất kích thích. Đây là môn thể thao mạo hiểm, có thể nguy hiểm cho sức khoẻ của bạn.'],
     ['Tôi có thể bay một mình không?', 'Không. Mỗi chuyến đều có phi công chuyên nghiệp đi cùng.'],
-    ['Hai khách có bay chung được không?', 'Chỉ với dù lượn không động cơ, khi tổng cân nặng hai khách dưới 80 kg và thời tiết thuận lợi.'],
+    ['Hai khách có bay chung được không?', 'Chỉ áp dụng cho bé dưới 20 kg bay cùng bố hoặc mẹ bằng dù lượn không động cơ, khi tổng cân nặng dưới 80 kg và tuỳ điều kiện thời tiết.'],
     ['Nên mặc gì?', 'Bắt buộc mang giày thể thao. Không nên mặc quần short và không đi dép.'],
     ['Đường lên điểm cất cánh có khó không?', 'Paramotor đi rất dễ. Dù lượn cần khoảng 30–40 phút xe địa hình lên đỉnh Hòn Én, có tài xế chuyên trách.'],
     ['Đang bay mà thấy khó chịu thì sao?', 'Bạn báo hiệu hoặc nói trực tiếp với phi công, phi công sẽ điều chỉnh đường bay.'],
